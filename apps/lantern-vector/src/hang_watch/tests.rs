@@ -1,7 +1,7 @@
 // Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
 use super::*;
-use std::time::UNIX_EPOCH;
 use lantern_vector_ui_egui::hang_beacon::{Activity, Stage};
+use std::time::UNIX_EPOCH;
 
 fn ms(n: u64) -> Duration {
     Duration::from_millis(n)
@@ -276,8 +276,8 @@ fn troubleshooting_info_holds_both_sessions_reports() {
     let beacon = Beacon::new();
     let text = troubleshooting(&shared, &beacon, UNIX_EPOCH);
     assert!(text.starts_with("Lantern Vector troubleshooting info, 1970-01-01T00:00:00.000Z\n"));
-    assert!(text.contains("This session's last hang report:\nLanternVector hang report, this session\n"));
-    assert!(text.contains("(it was closed while it did not answer):\nLanternVector hang report, last session\n"));
+    assert!(text.contains("This session's last hang report:\nLantern Vector hang report, this session\n"));
+    assert!(text.contains("(it was closed while it did not answer):\nLantern Vector hang report, last session\n"));
     assert!(text.contains("Recent commands, oldest first: none"));
 }
 

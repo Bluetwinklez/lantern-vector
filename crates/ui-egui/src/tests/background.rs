@@ -6,13 +6,13 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 use lantern::automation::ControlRequest;
-use serde_json::{Value, json};
 use lantern_vector_doc::{Appearance, Document, Node};
 use lantern_vector_engine::Session;
 use lantern_vector_geom::{Rect, shapes};
+use serde_json::{Value, json};
 
 use super::nativeoptions::{answer, host, pass, replace_files};
-use crate::{Services, LanternVectorApp, background, io};
+use crate::{LanternVectorApp, Services, background, io};
 
 pub(crate) type Files = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
 
@@ -194,7 +194,7 @@ fn a_background_save_names_its_format_and_unused_options_at_once() {
     gate.open();
     background::wait_all(&mut app);
     let r = app.run("file.save", json!({"path": "/out/b.vectorcraft", "compress": true})).unwrap();
-    assert_eq!((r["background"].as_bool(), r["format"].as_str()), (Some(true), Some("lantern-vector")), "{r}");
+    assert_eq!((r["background"].as_bool(), r["format"].as_str()), (Some(true), Some("vectorcraft")), "{r}");
     assert_eq!(r["warnings"], json!([]), "{r}");
     background::wait_all(&mut app);
     assert_eq!(written(&files), ["/out/a.svg", "/out/b.vectorcraft"]);
@@ -276,7 +276,7 @@ fn a_canceled_save_writes_nothing_and_keeps_the_document_modified() {
     assert_eq!(st.path.as_deref(), Some("/docs/first.vectorcraft"), "written before the Cancel took effect");
     let st = doc(&app, second);
     assert!(st.is_dirty() && st.path.is_none(), "the canceled save left the document as it was");
-    assert_eq!(st.format, "lantern-vector");
+    assert_eq!(st.format, "vectorcraft");
     assert!(io::recent_files(&app).iter().any(|p| p == "/docs/first.vectorcraft"));
     assert!(!io::recent_files(&app).iter().any(|p| p == "/docs/second.svg"));
     assert!(app.told.0.is_empty(), "no error is shown");

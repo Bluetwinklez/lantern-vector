@@ -1056,7 +1056,7 @@ fn copies_left_behind_go_when_their_document_is_saved_reverted_or_closed() {
     let _ = std::fs::remove_dir_all(&base);
     let dir = base.join("recovery");
     let path = base.join("doc.vectorcraft").to_string_lossy().to_string();
-    let left = |area: &str| std::fs::read_dir(dir.join(area)).unwrap().flatten().any(|e| e.path().extension().is_some_and(|x| x == "lantern-vector"));
+    let left = |area: &str| std::fs::read_dir(dir.join(area)).unwrap().flatten().any(|e| e.path().extension().is_some_and(|x| x == "vectorcraft"));
     for how in ["save", "revert", "close", "quit"] {
         let (mut a, _) = saved_in(&dir);
         a.execute("document.save", &json!({"path": path})).unwrap();
@@ -1647,8 +1647,10 @@ fn recovery_brush_links_keep_proxy_and_embedded_full_bytes() {
         let mut s = session_in(&store);
         {
             let d = Arc::make_mut(&mut s.doc_mut().unwrap().doc);
-            let blob =
-                lantern_vector_doc::ImageBlob { proxy: Some(Arc::new(proxy.clone())), ..lantern_vector_doc::ImageBlob::new("image/jpeg", full.clone()) };
+            let blob = lantern_vector_doc::ImageBlob {
+                proxy: Some(Arc::new(proxy.clone())),
+                ..lantern_vector_doc::ImageBlob::new("image/jpeg", full.clone())
+            };
             d.images.insert("k".into(), blob);
             let image = |link: Option<lantern_vector_doc::LinkInfo>| {
                 let im = lantern_vector_doc::ImageObject {
@@ -1670,7 +1672,10 @@ fn recovery_brush_links_keep_proxy_and_embedded_full_bytes() {
             }
             let art = image(if brush_linked { link } else { None });
             let scatter = lantern_vector_brush::Scatter { art, ..Default::default() };
-            lantern_vector_brush::store(d, &[lantern_vector_brush::Brush { name: "Dots".into(), kind: lantern_vector_brush::BrushKind::Scatter(scatter) }]);
+            lantern_vector_brush::store(
+                d,
+                &[lantern_vector_brush::Brush { name: "Dots".into(), kind: lantern_vector_brush::BrushKind::Scatter(scatter) }],
+            );
         }
         let r = s.execute("file.recovery.save", &json!({})).unwrap();
         let want = if brush_linked { proxy.len() } else { full.len() };

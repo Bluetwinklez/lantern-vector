@@ -3,9 +3,9 @@
 //! Setup set it, new documents start in the preference), Stroke and Type are preferences, and the
 //! canvas measurement labels follow them.
 
-use serde_json::json;
 use lantern_vector_doc::Unit;
 use lantern_vector_tools::{Mods, Overlay, PointerEvent, PointerKind};
+use serde_json::json;
 
 use crate::cmd::prefscmds::{EAST_ASIAN_UNITS, PREF_SPECS, PrefKind, UNITS};
 use crate::units::Measure;
@@ -254,7 +254,7 @@ fn files_that_record_units_keep_them_whatever_the_general_unit() {
     let mut s = general_in("Millimeters");
     assert_eq!(opened_units(&mut s, "inches.ai", &postscript_ai("%AI5_RulerUnits: 0\n")), Unit::Inches, "a .ai's ruler units");
     assert_eq!(opened_units(&mut s, "points.ai", &postscript_ai("%AI5_RulerUnits: 2\n")), Unit::Points, "ruler units in points are kept too");
-    assert_eq!(opened_units(&mut s, "saved.vectorcraft", &exported("Inches", "lantern-vector")), Unit::Inches, "a native file");
+    assert_eq!(opened_units(&mut s, "saved.vectorcraft", &exported("Inches", "vectorcraft")), Unit::Inches, "a native file");
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="2in" height="1in" viewBox="0 0 144 72"><rect width="10" height="10"/></svg>"#;
     assert_eq!(opened_units(&mut s, "inches.svg", svg.as_bytes()), Unit::Inches, "an SVG's root size");
 }
@@ -264,8 +264,11 @@ fn revert_reopens_a_file_without_units_in_the_general_unit() {
     let dir = std::env::temp_dir().join(format!("vc-5820-revert-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("plain.pdf");
-    std::fs::write(&path, lantern_vector_testkit::pdf::pdf(&[lantern_vector_testkit::pdf::PdfPage::new(120.0, 60.0, "0 0 0 rg 10 10 50 30 re f")], None))
-        .unwrap();
+    std::fs::write(
+        &path,
+        lantern_vector_testkit::pdf::pdf(&[lantern_vector_testkit::pdf::PdfPage::new(120.0, 60.0, "0 0 0 rg 10 10 50 30 re f")], None),
+    )
+    .unwrap();
     let mut s = general_in("Millimeters");
     s.execute("document.open", &json!({"path": path.to_string_lossy()})).unwrap();
     assert_eq!(units(&s), Unit::Millimeters);

@@ -5,9 +5,9 @@
 
 use std::path::{Path, PathBuf};
 
-use serde_json::{Value, json};
 use lantern_vector_doc::{Document, ImageObject, LinkInfo, NodeKind, StoredRoot};
 use lantern_vector_geom::Rect;
+use serde_json::{Value, json};
 
 use crate::*;
 
@@ -240,7 +240,9 @@ fn linked_dib_and_pns_files_place_update_and_relink() {
             let (__w, __h) = (__dyn.width(), __dyn.height());
             let (__layout, __sample, __raw) = match __dyn {
                 image::DynamicImage::ImageLuma8(b) => (lantern_image_codecs::ChannelLayout::Gray, lantern_image_codecs::SampleType::U8, b.into_raw()),
-                image::DynamicImage::ImageLumaA8(b) => (lantern_image_codecs::ChannelLayout::GrayA, lantern_image_codecs::SampleType::U8, b.into_raw()),
+                image::DynamicImage::ImageLumaA8(b) => {
+                    (lantern_image_codecs::ChannelLayout::GrayA, lantern_image_codecs::SampleType::U8, b.into_raw())
+                }
                 image::DynamicImage::ImageRgb8(b) => (lantern_image_codecs::ChannelLayout::Rgb, lantern_image_codecs::SampleType::U8, b.into_raw()),
                 image::DynamicImage::ImageRgba8(b) => (lantern_image_codecs::ChannelLayout::Rgba, lantern_image_codecs::SampleType::U8, b.into_raw()),
                 image::DynamicImage::ImageLuma16(b) => (
@@ -956,7 +958,8 @@ fn update_links_reads_files_again_inside_symbols_patterns_and_masks() {
         out.sort();
         out
     };
-    let shown = |name: &str, bytes: &[u8], size| (name.to_string(), Some(bytes.len() as u64), Some(lantern_vector_doc::links::hash_bytes(bytes)), size);
+    let shown =
+        |name: &str, bytes: &[u8], size| (name.to_string(), Some(bytes.len() as u64), Some(lantern_vector_doc::links::hash_bytes(bytes)), size);
     let logo_now = shown("logo.png", &green, (40, 20));
     let photo_now = shown("photo.png", &blue, (60, 20));
     assert_eq!(images(&s), [logo_now.clone(), logo_now, photo_now.clone(), photo_now]);
@@ -2830,7 +2833,7 @@ fn confined_native_output_refuses_a_data_set_image_outside_the_read_roots() {
     // Without roots, the native document keeps the data set's image as stored.
     let r = s.execute("document.serialize", &json!({})).unwrap();
     let bytes = lantern_vector_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap();
-    let carried = carried_document("lantern-vector", &bytes);
+    let carried = carried_document("vectorcraft", &bytes);
     assert_eq!(carried.variables.datasets[0].values["Photo"], lantern_vector_doc::DataValue::Image(outside.clone()));
     // An image inside the read roots.
     set_image(&mut s, &home.file("photo.png"));

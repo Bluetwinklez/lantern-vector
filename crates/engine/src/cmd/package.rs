@@ -602,7 +602,7 @@ fn prepare(s: &mut Session, p: &Value) -> Result<Package> {
     let folder = text_param(p, "folder", C)?;
     let doc_path = s.doc()?.path.clone().ok_or_else(|| bad(C, "save the document first: Package collects a saved document"))?;
     // Before anything is collected or written, here where the request's read roots are in force.
-    super::fileio::check_linked_scripts(C, "lantern-vector", s.doc()?, &Value::Null)?;
+    super::fileio::check_linked_scripts(C, "vectorcraft", s.doc()?, &Value::Null)?;
     let stem = Path::new(&doc_path).file_stem().map_or_else(|| "Untitled".into(), |s| s.to_string_lossy().into_owned());
     let name = given_name.map_or_else(|| format!("{stem} Folder"), str::to_string);
     if name.trim().is_empty() || name == "." || name == ".." || name.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|']) {

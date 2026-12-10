@@ -21,7 +21,8 @@ pub fn run(root: &Path) -> Result<(), String> {
     std::fs::create_dir_all(app.join("Resources")).map_err(|e| e.to_string())?;
     std::fs::copy(target.join("release/lantern-vector"), app.join("MacOS/Lantern Vector")).map_err(|e| format!("copy app: {e}"))?;
     std::fs::copy(target.join("release/lantern-vector-cli"), app.join("MacOS/lantern-vector-cli")).map_err(|e| format!("copy cli: {e}"))?;
-    std::fs::copy(root.join("assets/app-icon/lantern-vector.icns"), app.join("Resources/Lantern Vector.icns")).map_err(|e| format!("copy icon: {e}"))?;
+    std::fs::copy(root.join("assets/app-icon/lantern-vector.icns"), app.join("Resources/Lantern Vector.icns"))
+        .map_err(|e| format!("copy icon: {e}"))?;
     let sha = std::env::var("LANTERN_VECTOR_BUILD_SHA").unwrap_or_else(|_| "unknown".into());
     std::fs::write(app.join("Info.plist"), info_plist(env!("CARGO_PKG_VERSION"), &sha)).map_err(|e| e.to_string())?;
     println!("built {}", root.join("dist/Lantern Vector.app").display());
@@ -68,7 +69,7 @@ mod tests {
         }
         let read = |p: &str| std::fs::read_to_string(crate::root().join(p)).unwrap();
         let plist = read("packaging/macos/Info.plist.in");
-        assert!(plist.contains("<array><string>lantern-vector</string><string>drawcraft</string></array>"), "native format extensions");
+        assert!(plist.contains("<array><string>vectorcraft</string><string>drawcraft</string></array>"), "native format extensions");
         assert!(read("packaging/linux/io.github.bluetwinklez.lantern-vector.desktop").contains("Categories=Graphics;2DGraphics;VectorGraphics;"));
         assert!(read("packaging/linux/io.github.bluetwinklez.lantern-vector.metainfo.xml.in").contains("<category>VectorGraphics</category>"));
     }

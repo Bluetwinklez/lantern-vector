@@ -5,8 +5,8 @@ use std::borrow::Cow;
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use lantern_vector_doc::{Document, Node, NodeId, NodeKind, SymbolBoxes};
+use serde_json::{Value, json};
 
 use crate::DocState;
 
@@ -47,13 +47,13 @@ pub fn unused_option_notes(cmd: &str, f: &Format, p: &Value) -> Vec<String> {
 /// those files.
 pub(super) fn export_reads(f: &Format, legacy: bool, key: &str) -> bool {
     match (f.id, key) {
-        ("lantern-vector" | "template" | "ai", "separateArtboards") | ("lantern-vector" | "template", "range") => false,
+        ("vectorcraft" | "template" | "ai", "separateArtboards") | ("vectorcraft" | "template", "range") => false,
         _ => super::save::file_reads(f, legacy, key),
     }
 }
 
 pub(super) fn serialize(s: &mut Session, p: &Value) -> Result<Value> {
-    let f = writable("document.serialize", Some(text_param(p, "format", "document.serialize")?.unwrap_or("lantern-vector")), None)?;
+    let f = writable("document.serialize", Some(text_param(p, "format", "document.serialize")?.unwrap_or("vectorcraft")), None)?;
     let unused = unused_option_notes("document.serialize", f, p);
     let expanded = expand_presets(s, "document.serialize", p)?;
     let p = with_black_output(s, &expanded);
@@ -87,7 +87,8 @@ pub(super) fn serialize(s: &mut Session, p: &Value) -> Result<Value> {
         out["files"] = main.iter().map(|(name, bytes)| merge(json!({ "name": name }), data(bytes))).collect();
     }
     if !linked.is_empty() {
-        out["linked"] = linked.iter().map(|(name, bytes)| json!({ "name": name, "dataBase64": lantern_vector_format::base64_encode(bytes) })).collect();
+        out["linked"] =
+            linked.iter().map(|(name, bytes)| json!({ "name": name, "dataBase64": lantern_vector_format::base64_encode(bytes) })).collect();
     }
     Ok(out)
 }
@@ -212,7 +213,12 @@ fn selected_part(n: &Arc<Node>, keep: &HashSet<NodeId>, holders: &HashSet<NodeId
 /// its own art, not a whole document of artboards. `renderer` measures the 3D art, and keeps it for
 /// the next artboard of the same document.
 pub(super) fn art_over(doc: &Document, rect: lantern_vector_geom::Rect, renderer: &mut lantern_vector_render::Renderer) -> Document {
-    fn kept(n: &Arc<Node>, symbols: &SymbolBoxes, rect: lantern_vector_geom::Rect, renderer: &mut lantern_vector_render::Renderer) -> Option<Arc<Node>> {
+    fn kept(
+        n: &Arc<Node>,
+        symbols: &SymbolBoxes,
+        rect: lantern_vector_geom::Rect,
+        renderer: &mut lantern_vector_render::Renderer,
+    ) -> Option<Arc<Node>> {
         if matches!(n.kind, NodeKind::Layer { clip: false, .. }) {
             let mut layer = Node::clone(n);
             let children = layer.children_mut()?;

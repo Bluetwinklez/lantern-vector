@@ -12,10 +12,10 @@
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value, json};
 use lantern_vector_doc::Document;
 use lantern_vector_geom::Rect;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value, json};
 
 use super::super::{EngineError, NodeId, Result, Session, bad, bool_or, str_param};
 use super::encode::{add_note, single_artboard};
@@ -222,7 +222,7 @@ impl Row {
         }
         let format = writable(C, Some(str_param(row, "format").unwrap_or("png")), None)?;
         if UNWRITTEN_FORMATS.contains(&format.id) {
-            return Err(bad(C, "Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or lantern-vector"));
+            return Err(bad(C, "Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft"));
         }
         // Vector formats have no pixel size: it doesn't apply and adds no @2x suffix (not even one
         // left over from a raster row switched to SVG or PDF).
@@ -270,7 +270,7 @@ impl Row {
     /// Formats that hold a whole document to edit (native, Illustrator, EPS): written from a
     /// document of the item alone, one artboard, rather than with an `artboard` option.
     fn whole_document(&self) -> bool {
-        matches!(self.format.id, "lantern-vector" | "ai" | "eps")
+        matches!(self.format.id, "vectorcraft" | "ai" | "eps")
     }
 
     /// The encoder options for `region`, `artboard` of the document written.
@@ -1572,7 +1572,8 @@ fn items(
         // SVG of one artboard takes the artboard's name as its title (#3544), and this one stands
         // for the whole document.
         let (whole, region) = if crop {
-            let bounds = lantern_vector_render::encode::art_bounds(doc).ok_or_else(|| bad(C, "nothing to export: the document has no visible art"))?;
+            let bounds =
+                lantern_vector_render::encode::art_bounds(doc).ok_or_else(|| bad(C, "nothing to export: the document has no visible art"))?;
             (Arc::new(single_artboard(doc, bounds, &doc.title)), bounds)
         } else {
             (doc.clone(), Rect::ZERO)

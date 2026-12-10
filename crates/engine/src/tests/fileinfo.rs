@@ -2,8 +2,8 @@
 //! File → File Info (`file.info`): editing as one undo step, the native round trip, and the PDF,
 //! PNG and SVG metadata it writes.
 
-use serde_json::{Value, json};
 use lantern_vector_doc::{CopyrightStatus, DocMetadata};
+use serde_json::{Value, json};
 
 use crate::*;
 
@@ -451,7 +451,7 @@ fn restored_file_info_title_keeps_authored_spaces() {
         let bytes = b64(&s.execute("document.export", &json!({"format": format, "preserveEditing": true})).unwrap());
         let mut reopened = Session::new();
         let reply = open_named(&mut reopened, &format!("again.{format}"), &bytes);
-        assert_eq!(reply["restored"], format != "lantern-vector", "{format}");
+        assert_eq!(reply["restored"], format != "vectorcraft", "{format}");
         assert_eq!(reopened.doc().unwrap().doc.metadata.title.as_deref(), Some("Release  Plan"), "{format}");
         assert_eq!(titles(&mut reopened)[1], "Release  Plan", "{format}");
     }
@@ -707,7 +707,8 @@ fn metadata_template_errors() {
     std::fs::write(&big, vec![b' '; lantern_vector_pdf::MAX_TEMPLATE_BYTES + 1]).unwrap();
     let e = s.execute("file.info.applyTemplate", &json!({"path": big.to_str().unwrap(), "mode": "keep"})).unwrap_err();
     assert!(e.to_string().contains("larger than 8 MB"), "{e}");
-    let e = s.execute("file.info.applyTemplate", &json!({"data": " ".repeat(lantern_vector_pdf::MAX_TEMPLATE_BYTES + 1), "mode": "keep"})).unwrap_err();
+    let e =
+        s.execute("file.info.applyTemplate", &json!({"data": " ".repeat(lantern_vector_pdf::MAX_TEMPLATE_BYTES + 1), "mode": "keep"})).unwrap_err();
     assert!(e.to_string().contains("larger than 8 MB"), "{e}");
     let encoded = "A".repeat(lantern_vector_pdf::MAX_TEMPLATE_BYTES.div_ceil(3) * 4 + 1);
     let e = s.execute("file.info.applyTemplate", &json!({"dataBase64": encoded, "mode": "keep"})).unwrap_err();

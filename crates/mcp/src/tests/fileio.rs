@@ -61,7 +61,7 @@ fn export_tool_lists_engine_formats_and_options() {
     assert_eq!(
         props["format"]["enum"],
         json!([
-            "lantern-vector",
+            "vectorcraft",
             "svg",
             "svgz",
             "pdf",
@@ -161,7 +161,7 @@ fn exporting_native_keeps_the_document_path() {
     h.call("app.save", json!({"path": doc})).unwrap();
     let copy = tmp(&dir, "copy.vectorcraft");
     let r = text(&call_tool(&mut h, "export", &json!({"path": copy})));
-    assert_eq!(r["format"], "lantern-vector");
+    assert_eq!(r["format"], "vectorcraft");
     assert_eq!(h.session.doc().unwrap().path.as_deref(), Some(doc.as_str()));
     // PDF range through the tool: one page.
     let pdf = text(&call_tool(&mut h, "export", &json!({"format": "pdf", "range": "2"})));
@@ -181,7 +181,7 @@ fn saved_with(h: &mut Headless, dir: &TempFolder, name: &str, mut args: Value) -
     let path = tmp(dir, name);
     args["path"] = json!(path);
     let r = text(&call_tool(h, "save_file", &args));
-    assert_eq!(r["format"], "lantern-vector", "{r}");
+    assert_eq!(r["format"], "vectorcraft", "{r}");
     std::fs::read(&path).unwrap()
 }
 
@@ -399,8 +399,11 @@ fn readonly_save_file_keeps_the_stable_error_prefix() {
 
 fn pdf_pages(pdf: &[u8]) -> usize {
     let mut h = Headless::new();
-    h.call("engine.execute", json!({"command": "document.open", "params": {"name": "p.pdf", "dataBase64": lantern_vector_format::base64_encode(pdf)}}))
-        .unwrap();
+    h.call(
+        "engine.execute",
+        json!({"command": "document.open", "params": {"name": "p.pdf", "dataBase64": lantern_vector_format::base64_encode(pdf)}}),
+    )
+    .unwrap();
     h.session.doc().unwrap().doc.artboards.len()
 }
 

@@ -55,11 +55,11 @@ pub(crate) use doc::PRLS_READ;
 
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use lantern_vector_color::Paint;
 use lantern_vector_doc::{Appearance, Document, ImageObject, LinkInfo, Node, NodeId, NodeKind, PageBox, Scaling, SliceOptions, SymbolBoxes};
 use lantern_vector_geom::{Affine, Homography, Point, Rect, shapes};
 use lantern_vector_pdf::CropTo;
+use serde_json::{Value, json};
 
 use super::fileio::{self, Format, RasterImage};
 use super::{
@@ -320,7 +320,7 @@ fn load_into(p: &Value, cmd: &str, board: Option<Rect>, link_pdf: bool, given: O
         return Ok(Loaded { name, format, art: Art::Dcs(Box::new(a)), natural, warnings, link: Some(link), board: None });
     }
     // A Lantern Vector document: placed linked from its file, else as an editable copy.
-    if matches!(format.id, "lantern-vector" | "template") {
+    if matches!(format.id, "vectorcraft" | "template") {
         let page = page as u32;
         if let Some(path) = src.path.filter(|_| bool_or(p, "link", true)) {
             let s = document::source(src.name, &src.bytes, Some(path), page, !crop, PageBox::Crop, cmd)?;

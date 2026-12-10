@@ -10,11 +10,11 @@
 
 use std::path::PathBuf;
 
-use serde_json::{Value, json};
 use lantern_vector_engine::cmd::fileio;
 use lantern_vector_engine::{EngineError, Session};
 use lantern_vector_plugins::wat::{self as tpl, Given};
 use lantern_vector_plugins::{Limits, Plugin};
+use serde_json::{Value, json};
 
 /// An importer's output: one red rectangle from (10, 20) to (110, 70) and a warning.
 const RECT: &str = r#"{"objects":[{"type":"path","name":"Box","path":{"subpaths":[{"closed":true,"anchors":[{"p":[10,20]},{"p":[110,20]},{"p":[110,70]},{"p":[10,70]}]}]},"fills":[{"type":"solid","color":{"model":"rgb","r":1,"g":0,"b":0}}]}],"warnings":["2 layers merged"]}"#;
@@ -616,7 +616,7 @@ fn an_api_4_importer_opens_type_images_layers_and_artboards() {
     let b = d.bounds_of(&[words.id], false).unwrap();
     assert!(b.x0 >= 9.0 && b.x0 < 12.0 && b.y0 < 40.0 && b.y1 > 40.0, "{b:?}");
 
-    let native = fileio::encode(&s.doc().unwrap().doc, "lantern-vector", &json!({})).unwrap();
+    let native = fileio::encode(&s.doc().unwrap().doc, "vectorcraft", &json!({})).unwrap();
     open(&mut s, "Again.vectorcraft", &native, json!({})).unwrap();
     assert_eq!(structure(&s), opened, "saved and opened again");
 }

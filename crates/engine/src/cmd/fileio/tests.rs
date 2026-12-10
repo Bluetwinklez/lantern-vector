@@ -1,8 +1,8 @@
 // Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
 use std::io::Cursor;
 
-use serde_json::{Value, json};
 use lantern_vector_doc::NodeKind;
+use serde_json::{Value, json};
 
 use super::*;
 use crate::cmd::parse_range;
@@ -72,8 +72,8 @@ fn opens_every_readable_format() {
     let svgz = lantern_vector_svg::compress(&svg);
 
     for (name, bytes, format) in [
-        ("a.vectorcraft", native.clone(), "lantern-vector"),
-        ("a.drawcraft", native, "lantern-vector"),
+        ("a.vectorcraft", native.clone(), "vectorcraft"),
+        ("a.drawcraft", native, "vectorcraft"),
         ("a.svg", svg.into_bytes(), "svg"),
         ("a.svgz", svgz, "svgz"),
         ("a.pdf", pdf.clone(), "pdf"),
@@ -81,7 +81,7 @@ fn opens_every_readable_format() {
     ] {
         let r = open(&mut s, name, &bytes);
         assert_eq!(r["format"], format, "{name}");
-        assert_eq!(r["title"], if format == "lantern-vector" { "Untitled-1" } else { name }, "{name}");
+        assert_eq!(r["title"], if format == "vectorcraft" { "Untitled-1" } else { name }, "{name}");
         assert!(s.doc().unwrap().doc.node_count() >= 2, "{name}: the rectangle came through");
     }
     for (name, kind) in [
@@ -318,8 +318,16 @@ fn fax_picture() -> Vec<Vec<bool>> {
 /// `compression` 2 or 3 with `t4_options`, white is zero, the highest bit of each byte first.
 fn group3_tiff(compression: u16, t4_options: u32, rows: usize) -> Vec<u8> {
     let rows = &fax_picture()[..rows];
-    let g =
-        lantern_vector_testkit::tiff::Group3 { rows, compression, t4_options, photometric: 0, fill_order: 1, rows_per_strip: 7, tile: None, rtc: false };
+    let g = lantern_vector_testkit::tiff::Group3 {
+        rows,
+        compression,
+        t4_options,
+        photometric: 0,
+        fill_order: 1,
+        rows_per_strip: 7,
+        tile: None,
+        rtc: false,
+    };
     lantern_vector_testkit::tiff::group3(&g)
 }
 
@@ -515,7 +523,7 @@ fn export_extensions_name_every_writable_format() {
     assert_eq!(
         exts,
         [
-            "lantern-vector",
+            "vectorcraft",
             "svg",
             "svgz",
             "pdf",
@@ -553,7 +561,7 @@ fn formats_query_lists_readers_writers_and_options() {
     assert_eq!(
         ids("writable"),
         [
-            "lantern-vector",
+            "vectorcraft",
             "svg",
             "svgz",
             "pdf",
@@ -666,7 +674,7 @@ fn export_without_path_returns_bytes_and_never_retargets() {
     s.execute("document.save", &json!({"path": doc_path})).unwrap();
     let copy = dir.join("copy.vectorcraft").to_string_lossy().to_string();
     let r = s.execute("document.export", &json!({"path": copy})).unwrap();
-    assert_eq!(r["format"], "lantern-vector");
+    assert_eq!(r["format"], "vectorcraft");
     assert!(lantern_vector_format::sniff(&std::fs::read(&copy).unwrap()));
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(doc_path.as_str()), "exporting the native format keeps the document's path");
     let r = s.execute("document.export", &json!({"format": "jpg"})).unwrap();

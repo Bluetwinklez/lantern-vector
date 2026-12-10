@@ -133,7 +133,7 @@ fn formats_list_use_artboards() {
         assert!(opts(id).get("useArtboards").is_some(), "{id} lists useArtboards");
         assert!(opts(id).get("range").is_some(), "{id} lists range");
     }
-    assert!(opts("lantern-vector").get("useArtboards").is_none());
+    assert!(opts("vectorcraft").get("useArtboards").is_none());
 }
 
 /// An export's reply gives what the file loses before its notes on the options: the type the
@@ -263,7 +263,7 @@ fn an_export_notes_the_options_that_only_a_save_reads() {
     let (mut s, notes) = (with_art(), unused);
     let r = s.execute("document.export", &json!({"format": "ai", "separateArtboards": true, "range": "1"})).unwrap();
     assert_eq!(notes(&r), ["`separateArtboards` was not used: PDF-compatible .ai files don't read it"], "{r}");
-    for (format, label) in [("lantern-vector", "Lantern Vector"), ("template", "Lantern Vector Template")] {
+    for (format, label) in [("vectorcraft", "Lantern Vector"), ("template", "Lantern Vector Template")] {
         let r = s.execute("document.export", &json!({"format": format, "separateArtboards": true, "range": "1", "compress": true})).unwrap();
         assert_eq!(
             notes(&r),
@@ -344,7 +344,11 @@ fn a_save_notes_the_ai_options_its_file_does_not_read() {
 fn a_save_notes_an_option_beside_the_path_that_only_another_save_format_takes() {
     let (mut s, notes) = (with_art(), unused);
     let r = s.execute("file.saveCopy", &json!({"format": "vectorcraft", "marks": {"trim": true}, "svg": {"minify": true}})).unwrap();
-    assert_eq!(notes(&r), ["`marks` was not used: Lantern Vector files don't read it", "`svg` was not used: Lantern Vector files don't read it"], "{r}");
+    assert_eq!(
+        notes(&r),
+        ["`marks` was not used: Lantern Vector files don't read it", "`svg` was not used: Lantern Vector files don't read it"],
+        "{r}"
+    );
 }
 
 /// The `.ai` options a save's file doesn't read keep the values the document's last save in that

@@ -4,11 +4,11 @@
 
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use lantern_vector_color::Paint;
 use lantern_vector_doc::{AppearanceItem, Node, NodeKind};
 use lantern_vector_geom::Rect;
 use lantern_vector_tools::{Mods, PointerEvent, PointerKind, ToolKey};
+use serde_json::{Value, json};
 
 use crate::*;
 
@@ -254,7 +254,8 @@ fn replace_keeps_the_transform_and_the_stacking_place() {
 #[test]
 fn image_color_mode_reads_the_header_without_decoding_the_pixels() {
     let raw: Vec<u8> = (0..64u32 * 64).map(|i| (i * 7 % 251) as u8).collect();
-    let gray = lantern_image_codecs::Image::from_raw(64, 64, lantern_image_codecs::ChannelLayout::Gray, lantern_image_codecs::SampleType::U8, raw).unwrap();
+    let gray =
+        lantern_image_codecs::Image::from_raw(64, 64, lantern_image_codecs::ChannelLayout::Gray, lantern_image_codecs::SampleType::U8, raw).unwrap();
     let mut png = lantern_image_codecs::encode(&gray, lantern_image_codecs::Format::Png, &lantern_image_codecs::EncodeOptions::default()).unwrap();
     assert_eq!(cmd::place::color_mode(&png), "Grayscale");
     // Each IDAT chunk's data zeroed (an invalid zlib stream) under a correct CRC.
@@ -307,8 +308,10 @@ fn image_color_mode_from_the_header_matches_the_decoded_pixels() {
 #[test]
 fn replace_needs_exactly_one_selected_object() {
     let mut s = session();
-    let r = s
-        .execute("file.place", &json!({"replace": true, "name": "b.png", "dataBase64": lantern_vector_format::base64_encode(&png(2, 2, [0; 4], None))}));
+    let r = s.execute(
+        "file.place",
+        &json!({"replace": true, "name": "b.png", "dataBase64": lantern_vector_format::base64_encode(&png(2, 2, [0; 4], None))}),
+    );
     assert!(r.unwrap_err().to_string().contains("select the one object"));
 }
 
@@ -329,7 +332,7 @@ fn a_file_read_apart_from_the_session_places_as_file_place_does() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 5, "y": 5, "width": 20, "height": 10})).unwrap();
-    let (pdf, native, eps) = (serialize(&mut src, "pdf"), serialize(&mut src, "lantern-vector"), eps_of(&mut src));
+    let (pdf, native, eps) = (serialize(&mut src, "pdf"), serialize(&mut src, "vectorcraft"), eps_of(&mut src));
     // SVG is serialized as text.
     let svg = src.execute("document.serialize", &json!({"format": "svg"})).unwrap()["text"].as_str().unwrap().as_bytes().to_vec();
     let dxf = serialize(&mut src, "dxf");
@@ -700,7 +703,7 @@ fn pdf_pages_and_native_artboards_place_as_clipped_groups() {
     let b1 = src.doc().unwrap().doc.artboards[1].rect;
     src.execute("shape.rectangle", &json!({"x": b1.x0 + 5.0, "y": 5, "width": 20, "height": 10})).unwrap();
     let pdf = serialize(&mut src, "pdf");
-    let native = serialize(&mut src, "lantern-vector");
+    let native = serialize(&mut src, "vectorcraft");
     let mut s = session();
     for (name, bytes) in [("two.pdf", &pdf), ("two.vectorcraft", &native)] {
         let r = place(&mut s, name, bytes, json!({"page": 2}));
@@ -725,7 +728,7 @@ fn bounding_native_placement_measures_aligned_point_type() {
         let shown = lantern_vector_render::encode::art_bounds(&src.doc().unwrap().doc).unwrap();
         let width = node(&src, &square).geometric_bounds().unwrap().width();
         assert!(close(shown.width(), width), "the {justify}-aligned text starts inside the square");
-        let native = serialize(&mut src, "lantern-vector");
+        let native = serialize(&mut src, "vectorcraft");
 
         let mut placed = session();
         let r = place(&mut placed, "aligned.vectorcraft", &native, json!({"crop": "bounding", "link": false}));
@@ -742,7 +745,7 @@ fn bounding_native_placement_measures_aligned_point_type() {
 fn bounding_box_placement_measures_only_the_art_that_shows() {
     let (mut src, shown) = group_with_a_hidden_member();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "lantern-vector");
+    let native = serialize(&mut src, "vectorcraft");
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><g><rect x="20" y="20" width="40" height="40"/><rect x="100" y="100" width="170" height="42" style="display:none"/></g></svg>"#;
     // The sample's group `Pair` has a hidden member 42 pt tall; what shows is 170 × 40 pt.
     let sample = lantern_vector_testkit::ai::eps(&lantern_vector_testkit::ai::sample_data(), lantern_vector_testkit::ai::page_ps());
@@ -775,7 +778,7 @@ fn bounding_box_placement_counts_a_drop_shadow() {
     let export = lantern_vector_render::encode::art_bounds(&src.doc().unwrap().doc).unwrap();
     assert!(export.width() > square.width() + 7.0, "{export:?}");
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "lantern-vector");
+    let native = serialize(&mut src, "vectorcraft");
     let cases: [(&str, &[u8]); 2] = [("shadow.eps", &eps), ("shadow.vectorcraft", &native)];
     for (name, bytes) in cases {
         let mut s = session();
@@ -811,7 +814,7 @@ fn a_placed_symbol_instance_is_measured_by_its_art() {
 fn crop_placement_keeps_the_artboard_with_a_hidden_member() {
     let (mut src, _) = group_with_a_hidden_member();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "lantern-vector");
+    let native = serialize(&mut src, "vectorcraft");
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><g><rect x="20" y="20" width="40" height="40"/><rect x="100" y="100" width="170" height="42" style="display:none"/></g></svg>"#;
     let cases: [(&str, &[u8]); 3] = [("pair.eps", &eps), ("pair.vectorcraft", &native), ("pair.svg", svg)];
     for (name, bytes) in cases {
@@ -836,7 +839,7 @@ fn a_group_whose_only_part_on_the_artboard_is_hidden_is_left_out() {
     let ghost = src.execute("shape.rectangle", &json!({"x": 300, "y": 200, "width": 20, "height": 20})).unwrap()["id"].clone();
     src.execute("object.hide", &json!({"ids": [ghost]})).unwrap();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "lantern-vector");
+    let native = serialize(&mut src, "vectorcraft");
     let cases: [(&str, &[u8]); 2] = [("parts.eps", &eps), ("parts.vectorcraft", &native)];
     for (name, bytes) in cases {
         let mut s = session();
@@ -859,7 +862,7 @@ fn placed_art_brings_its_symbols_and_swatches_renaming_on_conflict() {
     src.execute("paint.setFill", &json!({"swatch": "Brand"})).unwrap();
     src.execute("shape.ellipse", &json!({"x": 50, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("symbol.new", &json!({"name": "Star"})).unwrap();
-    let bytes = serialize(&mut src, "lantern-vector");
+    let bytes = serialize(&mut src, "vectorcraft");
     // The document: its own, different "Brand" and "Star".
     let mut s = session();
     s.execute("swatch.new", &json!({"name": "Brand", "color": "#00ff00", "global": true})).unwrap();
@@ -908,7 +911,7 @@ fn placed_art_brings_its_symbols_and_patterns_with_ids_of_the_documents_own() {
     let tile = src.doc().unwrap().selection.objects[0];
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
-    let bytes = serialize(&mut src, "lantern-vector");
+    let bytes = serialize(&mut src, "vectorcraft");
     // The document's objects take the same ids the file's do.
     let mut s = session();
     for x in [0, 20, 40, 60] {
@@ -935,7 +938,7 @@ fn placing_the_same_art_again_shares_its_symbols_and_patterns() {
     let tile = src.doc().unwrap().selection.objects[0];
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
-    let bytes = serialize(&mut src, "lantern-vector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let mut s = session();
     let counts = |s: &Session| {
         let doc = &s.doc().unwrap().doc;
@@ -961,7 +964,7 @@ fn placed_art_does_not_share_a_symbol_whose_pattern_moves() {
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
     src.execute("symbol.new", &json!({"name": "Star", "ids": [tile.0]})).unwrap();
-    let bytes = serialize(&mut src, "lantern-vector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let mut s = session();
     place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     // The document's "Dots" changes; its "Star" still matches the file's.
@@ -1001,7 +1004,7 @@ fn placed_art_brings_its_brushes_renaming_on_conflict() {
     src.execute("brush.apply", &json!({"name": "Nib"})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 50, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("brush.apply", &json!({"name": "Charcoal"})).unwrap();
-    let bytes = serialize(&mut src, "lantern-vector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let brushes = |n: &Node| {
         let mut names = vec![];
         n.walk(&mut |c| names.extend(c.appearance.stroke().and_then(|st| st.brush.clone())));
@@ -1025,7 +1028,7 @@ fn placed_art_brings_its_brushes_renaming_on_conflict() {
     src.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib 2", "params": {"angle": 40, "roundness": 50, "size": 5}})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 90, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("brush.apply", &json!({"name": "Nib 2"})).unwrap();
-    let bytes = serialize(&mut src, "lantern-vector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let mut s = session();
     s.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib", "params": {"angle": 90, "roundness": 100, "size": 2}})).unwrap();
     let r = place(&mut s, "art.vectorcraft", &bytes, json!({"crop": "bounding"}));
@@ -1045,7 +1048,9 @@ fn a_placed_brush_whose_art_uses_a_renamed_image_is_copied() {
             let (__w, __h) = (__dyn.width(), __dyn.height());
             let (__layout, __sample, __raw) = match __dyn {
                 image::DynamicImage::ImageLuma8(b) => (lantern_image_codecs::ChannelLayout::Gray, lantern_image_codecs::SampleType::U8, b.into_raw()),
-                image::DynamicImage::ImageLumaA8(b) => (lantern_image_codecs::ChannelLayout::GrayA, lantern_image_codecs::SampleType::U8, b.into_raw()),
+                image::DynamicImage::ImageLumaA8(b) => {
+                    (lantern_image_codecs::ChannelLayout::GrayA, lantern_image_codecs::SampleType::U8, b.into_raw())
+                }
                 image::DynamicImage::ImageRgb8(b) => (lantern_image_codecs::ChannelLayout::Rgb, lantern_image_codecs::SampleType::U8, b.into_raw()),
                 image::DynamicImage::ImageRgba8(b) => (lantern_image_codecs::ChannelLayout::Rgba, lantern_image_codecs::SampleType::U8, b.into_raw()),
                 image::DynamicImage::ImageLuma16(b) => (
@@ -1093,12 +1098,15 @@ fn a_placed_brush_whose_art_uses_a_renamed_image_is_copied() {
             };
             let art = Node::new(d.alloc_id(), NodeKind::Image(Box::new(im)));
             let brush = lantern_vector_brush::Scatter { art, ..Default::default() };
-            lantern_vector_brush::store(d, &[lantern_vector_brush::Brush { name: "Speck".into(), kind: lantern_vector_brush::BrushKind::Scatter(brush) }]);
+            lantern_vector_brush::store(
+                d,
+                &[lantern_vector_brush::Brush { name: "Speck".into(), kind: lantern_vector_brush::BrushKind::Scatter(brush) }],
+            );
             Ok(())
         })
         .unwrap();
         s.execute("brush.apply", &json!({"name": "Speck"})).unwrap();
-        serialize(&mut s, "lantern-vector")
+        serialize(&mut s, "vectorcraft")
     };
     let mut s = session();
     let first = place(&mut s, "one.vectorcraft", &file(0), json!({"crop": "bounding"}));
@@ -1112,7 +1120,8 @@ fn a_placed_brush_whose_art_uses_a_renamed_image_is_copied() {
     assert_eq!(brush_of(&second).as_deref(), Some("Speck 2"));
     let doc = &s.doc().unwrap().doc;
     let key = |name: &str| {
-        let Some(lantern_vector_brush::Brush { kind: lantern_vector_brush::BrushKind::Scatter(b), .. }) = lantern_vector_brush::find(doc, name) else {
+        let Some(lantern_vector_brush::Brush { kind: lantern_vector_brush::BrushKind::Scatter(b), .. }) = lantern_vector_brush::find(doc, name)
+        else {
             panic!("{name}")
         };
         let NodeKind::Image(im) = &b.art.kind else { panic!("{name}: {:?}", b.art.kind_label()) };

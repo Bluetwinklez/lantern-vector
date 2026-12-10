@@ -4,13 +4,13 @@
 use std::io::ErrorKind;
 use std::sync::{Arc, Mutex, mpsc};
 
-use serde_json::{Value, json};
 use lantern_vector_engine::{EngineError, READ_ONLY_LOCATION, Session};
+use serde_json::{Value, json};
 
 use super::{fileio, save};
 use crate::dialogs::confirm;
 use crate::tests::picks::{self, answer_dialog, answer_replace, open_dialogs, scripted};
-use crate::{Services, LanternVectorApp, background};
+use crate::{LanternVectorApp, Services, background};
 
 const DOCUMENTS: &str = "/home/artist/Documents";
 
@@ -232,7 +232,7 @@ fn readonly_automation_continuation_keeps_the_prefix_and_never_opens_a_panel() {
 #[test]
 fn readonly_background_completion_resumes_the_original_uid_without_repeating_save() {
     for streamed in [false, true] {
-        let format = if streamed { "lantern-vector" } else { "svg" };
+        let format = if streamed { "vectorcraft" } else { "svg" };
         let (mut app, files) = app(format, ErrorKind::ReadOnlyFilesystem);
         let original = files.lock().unwrap().original.clone();
         let uid = app.session.doc().unwrap().uid;
@@ -341,7 +341,7 @@ fn readonly_changed_format_in_the_document_portal_asks_for_its_options_before_wr
 #[test]
 fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
     for in_background in [false, true] {
-        let (mut app, files) = app("lantern-vector", ErrorKind::PermissionDenied);
+        let (mut app, files) = app("vectorcraft", ErrorKind::PermissionDenied);
         app.run("artboard.new", json!({"x": 100, "y": 0, "width": 40, "height": 40, "name": "B"})).unwrap();
         app.session.doc_mut().unwrap().save_options.insert("separateArtboards".into(), json!(true));
         let before = state(&app);

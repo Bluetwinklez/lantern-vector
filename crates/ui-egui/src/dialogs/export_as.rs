@@ -17,8 +17,8 @@ use lantern::ui::display::{Shade, Text};
 use lantern::ui::patterns::form_dialogs::{DialogFields, HostedParamDialog, Param, ParamDialog, ParamKind};
 use lantern::ui::runtime::env::Label;
 use lantern::ui::style::TypeRole;
-use serde_json::{Value, json};
 use lantern_vector_engine::cmd::fileio::{self, ArtboardPick, Format};
+use serde_json::{Value, json};
 
 use super::export_host::{self, After, Export};
 use super::{dxf_options, eps_options, form, hpgl_options, plugin, png_options, save_pdf, svg_options, text_export};
@@ -29,7 +29,7 @@ pub(super) const KIND: &str = "exportAs";
 
 /// The built-in formats Export As writes (the native format and `.ai` are Save As's).
 static BUILT_IN: LazyLock<Vec<&'static Format>> =
-    LazyLock::new(|| fileio::FORMATS.iter().filter(|f| f.write && !matches!(f.id, "lantern-vector" | "ai")).collect());
+    LazyLock::new(|| fileio::FORMATS.iter().filter(|f| f.write && !matches!(f.id, "vectorcraft" | "ai")).collect());
 
 /// The formats Export As writes: the built-in ones, then those of the installed exporter plug-ins.
 pub(super) fn formats() -> Vec<&'static Format> {

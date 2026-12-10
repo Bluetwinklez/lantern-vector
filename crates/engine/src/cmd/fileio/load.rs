@@ -1,10 +1,10 @@
 // Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
 //! `document.open`: every readable format into a new document.
 
-use serde_json::{Value, json};
 use lantern_vector_doc::{Document, ImageBlob, ImageObject, Node, NodeKind};
 use lantern_vector_geom::Affine;
 use lantern_vector_render::effects::pixel::LoadedTexture;
+use serde_json::{Value, json};
 
 use super::super::fileinfo::imported_title;
 use super::super::{Result, Session, bad, bool_or, clipboard, parse_range, str_param};
@@ -38,7 +38,7 @@ impl Loaded {
     /// one that an SVG, PDF, `.ai` or EPS file carries, `restored`), which keeps the grid it was
     /// saved with.
     pub(crate) fn with_grid_prefs(mut self, prefs: &Prefs) -> Self {
-        if !self.restored && !matches!(self.format.id, "lantern-vector" | "template") {
+        if !self.restored && !matches!(self.format.id, "vectorcraft" | "template") {
             self.doc.grid = prefs.grid();
         }
         self
@@ -54,7 +54,7 @@ impl Loaded {
     pub(crate) fn with_unit_prefs(mut self, prefs: &Prefs) -> Self {
         let records_units = self.restored
             || self.doc.units_from_file
-            || matches!(self.format.id, "lantern-vector" | "template" | "svg" | "svgz" | "dxf")
+            || matches!(self.format.id, "vectorcraft" | "template" | "svg" | "svgz" | "dxf")
             || super::reads_as_dwg(self.format.id);
         if !records_units {
             self.doc.units = crate::units::pref_unit(&prefs.units_general);
@@ -110,7 +110,7 @@ pub fn detect(name: &str, bytes: &[u8]) -> Option<&'static Format> {
     }
     if lantern_vector_format::sniff(bytes) {
         // A template keeps its meaning from the extension, like .ait.
-        return by_name.filter(|f| f.id == "template").or_else(|| format("lantern-vector"));
+        return by_name.filter(|f| f.id == "template").or_else(|| format("vectorcraft"));
     }
     if lantern_vector_svg::is_svgz(bytes) {
         return format("svgz");
@@ -339,7 +339,9 @@ fn without_pdf_part(bytes: &[u8], opts: &LoadOptions, e: EngineError) -> Result<
         lantern_vector_eps::decode_ai_private(private)
     })
     .and_then(|private| {
-        private.map(|p| p.data.and_then(|data| lantern_vector_eps::ai_alone_on_page_decoded(&data, p.trim, p.user_unit, opts.legacy_names))).transpose()
+        private
+            .map(|p| p.data.and_then(|data| lantern_vector_eps::ai_alone_on_page_decoded(&data, p.trim, p.user_unit, opts.legacy_names)))
+            .transpose()
     });
     match read {
         Ok(Some((doc, warnings))) => {
@@ -463,7 +465,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                 Ok((r.document, r.warnings))
             })?
         }
-        "lantern-vector" | "template" => {
+        "vectorcraft" | "template" => {
             let (mut d, info, mut warnings) = decode_native_file(bytes)?;
             warnings.extend(lantern_vector_text::FontDb::global().bind_document_file_fonts(&mut d));
             native_pdf_compatible = Some(info.pdf_compatible);
@@ -684,7 +686,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     doc.metadata.title = doc.metadata.title.or_else(|| held.and_then(imported_title));
     // Imports are named after the file; a native document keeps its own title (the tab shows the
     // file name once it has a path).
-    if !matches!(format.id, "lantern-vector" | "template") || doc.title.is_empty() {
+    if !matches!(format.id, "vectorcraft" | "template") || doc.title.is_empty() {
         doc.title = title;
     }
     warnings.extend(doc.images.values().filter_map(|b| size_note(&b.bytes)));
@@ -1179,7 +1181,8 @@ pub(crate) fn too_large_note(bytes: &[u8]) -> Option<String> {
     // The renderer can stream a non-interlaced PNG a row at a time when those buffers fit. Its
     // full decoded byte count can exceed the allowance even though drawing it at native size is
     // safe; use the renderer's decision for that case instead of warning from total_bytes alone.
-    let png_streams_at_size = samples_over && format == lantern_image_codecs::Format::Png && lantern_vector_render::reduced_size(bytes) == Some((w, h));
+    let png_streams_at_size =
+        samples_over && format == lantern_image_codecs::Format::Png && lantern_vector_render::reduced_size(bytes) == Some((w, h));
     (rgba_over || (samples_over && !png_streams_at_size)).then(|| format!("an image of {w} × {h} pixels is too large to draw"))
 }
 
@@ -1257,8 +1260,8 @@ pub fn raster_image(bytes: &[u8]) -> Result<RasterImage> {
                 native.meta.text.push(("Description".into(), format!("{CLIP_KEYWORD}\n{json}")));
                 Some((path, lantern_vector_geom::FillRule::EvenOdd))
             });
-            let data =
-                lantern_image_codecs::encode(&native, lantern_image_codecs::Format::Tiff, &lantern_image_codecs::EncodeOptions::default()).map_err(err)?;
+            let data = lantern_image_codecs::encode(&native, lantern_image_codecs::Format::Tiff, &lantern_image_codecs::EncodeOptions::default())
+                .map_err(err)?;
             let mut img = stored(data, "image/tiff", native.dimensions(), ppi)?;
             img.clip = clip;
             return Ok(img);

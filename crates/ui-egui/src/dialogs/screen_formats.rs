@@ -28,8 +28,8 @@ use lantern::ui::pickers::{ComboBox, Select};
 use lantern::ui::runtime::env::Label;
 use lantern::ui::runtime::focus::FocusRequest;
 use lantern::ui::text::TextField;
-use serde_json::{Map, Value, json};
 use lantern_vector_engine::cmd::fileio::{self, ScreenSize};
+use serde_json::{Map, Value, json};
 
 use super::export_for_screens::{drop_unread_screen_settings, editable_row, folders};
 use super::{form, png_options, svg_options};
@@ -51,7 +51,7 @@ pub(crate) const FORMATS: [(&str, &str, Option<u8>, bool); 14] = [
     ("PDF Print", "pdf", None, true),
     ("EPS", "eps", None, false),
     ("AI", "ai", None, false),
-    ("Lantern Vector", "lantern-vector", None, false),
+    ("Lantern Vector", "vectorcraft", None, false),
 ];
 /// The labels of [`FORMATS`], in order.
 pub(crate) const FORMAT_LABELS: [&str; 14] =
@@ -565,8 +565,8 @@ pub(crate) fn settings(ui: &mut Ui, fields: &mut Map<String, Value>, presets: &[
 mod tests {
     use super::*;
     use crate::tests::panel_harness::Panel;
-    use lantern::ui::contract::Role;
     use egui::{Key, Modifiers};
+    use lantern::ui::contract::Role;
 
     fn export_panel() -> Panel {
         let mut app = crate::testing::windowed(LanternVectorApp::new(lantern_vector_engine::Session::new(), Default::default()));

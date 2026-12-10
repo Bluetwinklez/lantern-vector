@@ -427,10 +427,10 @@ fn process_one_file(
 #[cfg(not(target_arch = "wasm32"))]
 fn process_one_dataset(s: &mut Session, run: &Run<'_>, places: &[usize], name: &str, stem: &str) -> Result<Value> {
     s.execute("dataset.select", &json!({"name": name}))?;
-    let rewritten = rewrite_paths(run.steps, run.override_save, run.override_export, run.dest_folder, stem, "lantern-vector");
+    let rewritten = rewrite_paths(run.steps, run.override_save, run.override_export, run.dest_folder, stem, "vectorcraft");
     let batch = play_steps(s, run, places, rewritten)?;
     // Data sets share one open document: write each row out but leave it open for the next.
-    finish_destination(s, run, stem, "lantern-vector", "", false)?;
+    finish_destination(s, run, stem, "vectorcraft", "", false)?;
     Ok(json!({"dataset": name, "result": batch}))
 }
 
@@ -451,7 +451,7 @@ fn finish_destination(s: &mut Session, run: &Run<'_>, stem: &str, ext: &str, sou
         }
         "folder" => {
             let folder = run.dest_folder.ok_or_else(|| bad("action.batch", "missing destination folder"))?;
-            let out_ext = if ext.is_empty() { "lantern-vector" } else { ext };
+            let out_ext = if ext.is_empty() { "vectorcraft" } else { ext };
             let out = output_path(folder, stem, out_ext).ok_or_else(|| bad("action.batch", "unsafe destination file name"))?;
             let out = out.to_string_lossy().into_owned();
             // When `close` is false (data sets), write a copy so the template keeps its path.
@@ -490,7 +490,7 @@ fn dataset_stems(names: &[String], doc_stem: &str, naming: &str, run: &Run<'_>, 
             _ => safe_file_name(&format!("{doc_stem}_{safe}")),
         }
     });
-    let outputs = dataset_output_extensions(run, doc, "lantern-vector");
+    let outputs = dataset_output_extensions(run, doc, "vectorcraft");
     let mut taken = std::collections::HashSet::new();
     let mut reserved = std::collections::HashSet::new();
     let mut stems = Vec::with_capacity(bases.len());
@@ -527,13 +527,13 @@ struct DatasetOutput {
 }
 
 /// Lists step output extensions and reserves artboard file names for saves with any artboard or
-/// exports with multiple artboards. Per-artboard names count for lantern-vector, template, AI and AIT
+/// exports with multiple artboards. Per-artboard names count for vectorcraft, template, AI and AIT
 /// saves and SVG, SVGZ, EPS, raster, DXF, EMF, WMF and AI exports. An Export for Screens or Export
 /// Assets step reserves the folder `{stem}` ([`rewrite_paths`]). A step without a format and the
-/// Folder destination write `default_ext` (`lantern-vector` when it is empty).
+/// Folder destination write `default_ext` (`vectorcraft` when it is empty).
 #[cfg(not(target_arch = "wasm32"))]
 fn dataset_output_extensions(run: &Run<'_>, doc: &lantern_vector_doc::Document, default_ext: &str) -> Vec<DatasetOutput> {
-    let default_ext = if default_ext.is_empty() { "lantern-vector" } else { default_ext };
+    let default_ext = if default_ext.is_empty() { "vectorcraft" } else { default_ext };
     let mut outputs = Vec::new();
     if run.destination == "folder" {
         outputs.push(DatasetOutput { ext: default_ext.into(), artboards: false, joiner: "-", folder: false });
@@ -554,10 +554,10 @@ fn dataset_output_extensions(run: &Run<'_>, doc: &lantern_vector_doc::Document, 
                 None => default_ext.to_string(),
             };
             if safe_extension(&ext) {
-                let format_id = super::format(format.unwrap_or(default_ext)).map(|f| f.id).unwrap_or("lantern-vector");
+                let format_id = super::format(format.unwrap_or(default_ext)).map(|f| f.id).unwrap_or("vectorcraft");
                 let is_save = matches!(id, "document.save" | "file.saveAs");
                 let artboards = if is_save {
-                    !doc.artboards.is_empty() && matches!(format_id, "lantern-vector" | "template" | "ai" | "ait")
+                    !doc.artboards.is_empty() && matches!(format_id, "vectorcraft" | "template" | "ai" | "ait")
                 } else {
                     doc.artboards.len() > 1
                         && id == "document.export"
@@ -668,7 +668,7 @@ fn output_folder(folder: &str, stem: &str) -> Option<std::path::PathBuf> {
 #[cfg(not(target_arch = "wasm32"))]
 fn write_result(s: &mut Session, path: &str, ext: &str, as_copy: bool) -> Result<()> {
     use super::SAVE_FORMATS;
-    let id = if ext == "drawcraft" { "lantern-vector" } else { ext };
+    let id = if ext == "drawcraft" { "vectorcraft" } else { ext };
     if SAVE_FORMATS.contains(&id) {
         let cmd = if as_copy { "file.saveCopy" } else { "document.save" };
         s.execute(cmd, &json!({"path": path}))?;
@@ -1876,7 +1876,7 @@ mod tests {
                 ["Alpha"],
                 "{format}"
             );
-            assert_eq!(rewrite_paths(&steps, false, true, Some(&folder), "Alpha", "lantern-vector"), steps, "{format}");
+            assert_eq!(rewrite_paths(&steps, false, true, Some(&folder), "Alpha", "vectorcraft"), steps, "{format}");
         }
     }
 
@@ -2184,7 +2184,7 @@ mod tests {
             json!({"source": "datasets", "commands": [{"command": "document.save", "params": params}]})
         };
         assert!(batch_overwrites_one_file(&saved, &save(None)), "the document's own file");
-        assert!(batch_overwrites_one_file(&saved, &save(Some("lantern-vector"))), "the document's own format");
+        assert!(batch_overwrites_one_file(&saved, &save(Some("vectorcraft"))), "the document's own format");
         assert!(!batch_overwrites_one_file(&unsaved, &save(None)), "a document never saved has no file to write");
         assert!(!batch_overwrites_one_file(&saved, &save(Some("svg"))), "another format without a path: the data comes back");
         assert!(!with(json!({"commands": [{"command": "file.saveCopy", "params": {"folder": "/x"}}]})), "a folder alone: the data comes back");

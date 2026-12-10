@@ -385,7 +385,7 @@ const fn reader(id: &'static str, label: &'static str, extensions: &'static [&'s
 /// Every format Lantern Vector reads or writes. Append-only: new formats go at the end.
 pub const FORMATS: &[Format] = &[
     Format {
-        id: "lantern-vector",
+        id: "vectorcraft",
         label: "Lantern Vector",
         extensions: &[lantern_vector_format::EXTENSION, lantern_vector_format::LEGACY_EXTENSION],
         mime: "application/json",
@@ -1196,7 +1196,7 @@ pub(crate) fn is_own_title(title: &str) -> bool {
 }
 
 pub fn titled_for_export(doc: &lantern_vector_doc::Document, path: Option<&str>, format: &str) -> Option<lantern_vector_doc::Document> {
-    let path = path.filter(|_| !has_own_title(doc) && !matches!(format, "lantern-vector" | "template" | "ai"))?;
+    let path = path.filter(|_| !has_own_title(doc) && !matches!(format, "vectorcraft" | "template" | "ai"))?;
     let mut d = doc.clone();
     d.title = file_stem(path);
     // A File Info title that is no title of its own (blank, or an Untitled-N name) would hide it.

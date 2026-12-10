@@ -8,12 +8,12 @@ use lantern::host::{PickRequest, Picked};
 use lantern::platform::open::same_file;
 
 use super::save::{notes_of, show_with_notes, suggested};
-use super::{Value, LanternVectorApp, dialogs, fileio, json};
+use super::{LanternVectorApp, Value, dialogs, fileio, json};
 use crate::file_asks::{self, Owner};
 use crate::i18n::LangExt as _;
 
 /// Template extensions New from Template's open dialog lists first.
-const TEMPLATE_EXTS: &[&str] = &["vctemplate", "ait", "lantern-vector", "drawcraft"];
+const TEMPLATE_EXTS: &[&str] = &["vctemplate", "ait", "vectorcraft", "drawcraft"];
 
 /// Open bytes of any readable format as a new document (templates open untitled); swatch and
 /// graphic style library files open in the library panel, Libraries panel files are added to it,
@@ -514,8 +514,8 @@ fn import_from(app: &mut LanternVectorApp, p: &Value, path: &str, background: bo
 /// shows a built-in format passes when no importer was named, since a built-in reader opens it.
 #[cfg(not(target_arch = "wasm32"))]
 fn check_import_size(path: &str, explicit: bool) -> Result<(), String> {
-    use std::io::Read as _;
     use lantern_vector_plugins::import;
+    use std::io::Read as _;
     let ext = fileio::extension(path);
     if !explicit
         && (fileio::readable_format(&ext).is_some() || fileio::TEXT_DOCUMENT_EXTS.contains(&ext.as_str()) || import::for_extension(&ext).is_empty())

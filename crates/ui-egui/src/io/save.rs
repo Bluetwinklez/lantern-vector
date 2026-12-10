@@ -18,7 +18,7 @@ use lantern_vector_engine::file_access::ScopeHandle;
 use super::export::file_url;
 use super::open::note_recent;
 use super::{
-    EngineError, Format, Progress, SAVE_FORMATS, SaveMode, SavePlan, SavedView, Services, TEMPLATE_FORMATS, Value, LanternVectorApp, Writer,
+    EngineError, Format, LanternVectorApp, Progress, SAVE_FORMATS, SaveMode, SavePlan, SavedView, Services, TEMPLATE_FORMATS, Value, Writer,
     background, dialogs, fileio, json, progress, svg_options,
 };
 use crate::file_asks::{self, Owner};
@@ -1251,7 +1251,9 @@ pub(super) fn ask_before_losing(app: &mut LanternVectorApp, path: &str, command:
     let name = fileio::file_name(path);
     let message = crate::i18n::fmt(tl!("Replace “{name}”, the file this document was opened from?"), &[("name", &name)]);
     let detail = crate::i18n::fmt(
-        tl!("Opening it left out what Lantern Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."),
+        tl!(
+            "Opening it left out what Lantern Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."
+        ),
         &[("what", &what)],
     );
     let mut params = acknowledged(params);
@@ -1269,7 +1271,7 @@ pub(super) fn ask_before_losing(app: &mut LanternVectorApp, path: &str, command:
 fn asks_options(mode: SaveMode, f: &Format) -> bool {
     !f.options.is_empty()
         && match f.id {
-            "lantern-vector" => mode == SaveMode::SaveAs,
+            "vectorcraft" => mode == SaveMode::SaveAs,
             "ai" => matches!(mode, SaveMode::SaveAs | SaveMode::Copy),
             "template" | "ait" => false,
             _ => true,

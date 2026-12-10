@@ -98,7 +98,7 @@ fn save_as_uses_the_scripts_extension_before_following_a_link() {
 
 #[test]
 fn a_save_rejects_directory_sidecars_before_replacing_the_main_file() {
-    for (format, options) in [("lantern-vector", json!({"separateArtboards": true})), ("eps", json!({"useArtboards": true}))] {
+    for (format, options) in [("vectorcraft", json!({"separateArtboards": true})), ("eps", json!({"useArtboards": true}))] {
         let base = folder(&format!("save-directory-{format}"));
         let mut s = session(&base);
         let dir = data_folder(&mut s, &base);
@@ -382,7 +382,7 @@ fn save_as_selects_the_format_before_resolving_a_link() {
     std::fs::write(dir.join("target.svg"), "original").unwrap();
     std::os::unix::fs::symlink(dir.join("target.svg"), &link).unwrap();
     logged(&mut s, &base, &format!("Folder.userData; app.activeDocument.saveAs(new File({}));", quoted(&link)));
-    assert_eq!(s.active().unwrap().format, "lantern-vector");
+    assert_eq!(s.active().unwrap().format, "vectorcraft");
     assert!(dir.join("target.svg").is_file());
     let _ = std::fs::remove_dir_all(base);
 }
@@ -1762,7 +1762,7 @@ fn script_document_open_treats_null_pdf_options_as_omitted() {
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
     s.execute("file.new", &json!({})).unwrap();
-    for extension in ["svg", "lantern-vector"] {
+    for extension in ["svg", "vectorcraft"] {
         let file = dir.join(format!("drawing.{extension}"));
         s.execute("file.saveAs", &json!({"path": file.to_string_lossy()})).unwrap();
         for options in ["page: null", "cropTo: null", "page: null, cropTo: null"] {

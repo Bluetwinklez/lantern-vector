@@ -43,9 +43,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, Weak};
 
+use lantern_vector_doc::{Document, ImageBlob};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use lantern_vector_doc::{Document, ImageBlob};
 
 use super::fileio::{self, SAVE_FORMATS, SaveJob, SaveMode, SavePlan};
 use super::{CommandSpec, EngineError, Result, Session, bad, cmd, str_param};
@@ -1181,7 +1181,7 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
     let mut taken: Vec<String> =
         copies_in(&store.list().map_err(EngineError::Other)?).into_iter().filter(|(a, _)| *a == area).map(|(_, f)| f).collect();
     taken.extend(s.documents().iter().filter_map(|d| d.recovery.as_ref()).map(|c| c.file.clone()));
-    let native = fileio::format("lantern-vector").ok_or_else(|| EngineError::Other("no native format".into()))?;
+    let native = fileio::format("vectorcraft").ok_or_else(|| EngineError::Other("no native format".into()))?;
     let saved = store.now();
     let mut out = vec![];
     for st in s.documents().iter().filter(|st| skip_reason(s, st).is_none()) {
@@ -1213,7 +1213,7 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
             title: title.clone(),
             path: st.path.clone(),
             format: st.format.to_string(),
-            native_pdf_compatible: if matches!(st.format, "lantern-vector" | "template") {
+            native_pdf_compatible: if matches!(st.format, "vectorcraft" | "template") {
                 st.save_options.get("pdfCompatible").and_then(Value::as_bool)
             } else {
                 None
@@ -1560,7 +1560,7 @@ fn restore_one(s: &mut Session, store: &Arc<dyn RecoveryStore>, file: &str) -> R
     st.links_from = links_from;
     st.imported_from = meta.imported_from.clone();
     st.import_losses = meta.import_losses.clone();
-    st.format = SAVE_FORMATS.iter().copied().find(|f| *f == meta.format).unwrap_or("lantern-vector");
+    st.format = SAVE_FORMATS.iter().copied().find(|f| *f == meta.format).unwrap_or("vectorcraft");
     if meta.by_script {
         st.by_script = Some(crate::doc_state::ByScript::Opened);
     }

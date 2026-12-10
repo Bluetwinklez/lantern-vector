@@ -4,8 +4,8 @@
 
 use std::path::PathBuf;
 
-use serde_json::{Value, json};
 use lantern_vector_format::{is_compressed, sniff};
+use serde_json::{Value, json};
 
 use crate::*;
 
@@ -57,7 +57,7 @@ fn compressed_saves_open_by_their_content() {
     // Recognised by its content, whatever the name says.
     for name in ["a.vectorcraft", "a.drawcraft", "a.svgz", "a.bin"] {
         let r = open(&mut s, name, &packed);
-        assert_eq!(r["format"], "lantern-vector", "{name}");
+        assert_eq!(r["format"], "vectorcraft", "{name}");
         assert_eq!(s.doc().unwrap().doc.node_count(), 2);
     }
 }
@@ -91,7 +91,7 @@ fn saves_for_older_versions() {
         assert!(s.execute("document.save", &bad).is_err(), "{bad}");
     }
     let formats = s.execute("document.formats", &json!({})).unwrap();
-    let native = formats["formats"].as_array().unwrap().iter().find(|f| f["id"] == "lantern-vector").unwrap();
+    let native = formats["formats"].as_array().unwrap().iter().find(|f| f["id"] == "vectorcraft").unwrap();
     for o in ["compress", "version", "preview"] {
         assert!(native["options"].get(o).is_some(), "{o} documented");
     }

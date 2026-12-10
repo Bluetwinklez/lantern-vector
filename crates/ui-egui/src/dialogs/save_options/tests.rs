@@ -140,7 +140,7 @@ fn a_formats_rows_and_routing() {
         ("ai", false, &["aiVersion", "separateArtboards"], &["precision"]),
         ("ai", true, &["aiVersion", "transparentImages", "hiddenObjects", "outlineText"], &["editingData"]),
         ("ait", false, &["pdfCompatible"], &["aiVersion"]),
-        ("lantern-vector", false, &["version", "compress"], &["precision"]),
+        ("vectorcraft", false, &["version", "compress"], &["precision"]),
         ("template", false, &["version", "compress"], &["precision"]),
         ("eps", false, &["useArtboards", "all", "range", "previewFormat", "level"], &["selectedOnly", "precision"]),
     ];
@@ -345,8 +345,8 @@ fn web_save_as_names_the_file_and_picks_the_format() {
     let (mut app, written) = web();
     save_as(&mut app, "file.saveAs");
     let d = dialog(&mut app);
-    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("lantern-vector")));
-    assert_eq!(heading(true, "file.saveAs", false, "lantern-vector"), "Save As");
+    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("vectorcraft")));
+    assert_eq!(heading(true, "file.saveAs", false, "vectorcraft"), "Save As");
     assert!(d.contains("version"));
     frame(&mut app);
     set(&mut app, "format", json!("pdf"));

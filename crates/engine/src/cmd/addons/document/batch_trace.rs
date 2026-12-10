@@ -71,7 +71,7 @@ pub(super) fn batch_trace_folder(s: &mut Session, p: &Value) -> Result<Value> {
     let folder = str_param(p, "folder").map(fileio::absolute_path).ok_or_else(|| bad(ID, "missing `folder`"))?;
     let dest = str_param(p, "destinationFolder").map(fileio::absolute_path).ok_or_else(|| bad(ID, "missing `destinationFolder`"))?;
     let format = match p.get("format") {
-        None => "lantern-vector",
+        None => "vectorcraft",
         Some(Value::String(value)) => value.as_str(),
         Some(_) => return Err(bad(ID, "`format` must be a string")),
     };

@@ -586,7 +586,7 @@ impl DocState {
             transparency_grid,
             show_missing_links: false,
             missing_link_markers: None,
-            format: "lantern-vector",
+            format: "vectorcraft",
             save_options: Default::default(),
             save_artboards: vec![],
             converted: false,

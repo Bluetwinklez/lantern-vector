@@ -77,9 +77,9 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use serde_json::{Map, Value, json};
 use lantern_vector_doc::Unit;
 use lantern_vector_js::{Data, HostClass, HostError, HostFunction};
+use serde_json::{Map, Value, json};
 
 pub(super) mod screens;
 
@@ -1248,7 +1248,7 @@ const SAVES_SOME_ARTBOARDS: &str =
 /// file embeds the whole document in its main file, so its `artboardRange` never omits an artboard
 /// from what reopens.
 fn picks_artboards(st: &crate::doc_state::DocState) -> bool {
-    if matches!(st.format, "eps" | "lantern-vector" | "template") {
+    if matches!(st.format, "eps" | "vectorcraft" | "template") {
         return false;
     }
     let options = Value::Object(crate::cmd::fileio::remembered_save_options(st));

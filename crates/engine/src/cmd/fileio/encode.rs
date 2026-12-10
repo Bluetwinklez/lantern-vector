@@ -6,9 +6,6 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use serde::Deserialize;
-use serde::de::DeserializeOwned;
-use serde_json::Value;
 use lantern_vector_doc::{Artboard, Document, Node, NodeKind, SYMBOL_SIZES, SymbolOverride};
 use lantern_vector_geom::Rect;
 use lantern_vector_render::AntiAlias;
@@ -16,6 +13,9 @@ use lantern_vector_render::encode::jpeg::{self, JpegOptions};
 use lantern_vector_render::encode::quantize::{Dither, PaletteOptions, Reduction};
 use lantern_vector_render::encode::tiff::{ByteOrder, TiffOptions};
 use lantern_vector_render::encode::{RasterExportOptions, RasterFormat, bmp, psd, tga};
+use serde::Deserialize;
+use serde::de::DeserializeOwned;
+use serde_json::Value;
 
 use super::super::{EngineError, Result, bad, color_value, parse_range};
 use super::Format;
@@ -1064,7 +1064,7 @@ pub fn encode_all(doc: &Document, format: &str, p: &Value) -> Result<Encoded> {
     let format = super::writable(C, Some(format), None)?.id;
     // Formats with editing data prepare their drawn output separately from their original
     // document. Other formats only need the placed files' art.
-    if !matches!(format, "lantern-vector" | "template" | "ai" | "pdf" | "eps" | "svg" | "svgz") {
+    if !matches!(format, "vectorcraft" | "template" | "ai" | "pdf" | "eps" | "svg" | "svgz") {
         let (full, warnings) = crate::cmd::place::document::full_documents(doc);
         if !warnings.is_empty() {
             let mut enc = encode_all_of(&full, format, p)?;
@@ -1113,7 +1113,8 @@ fn plugin_file(doc: &Document, plugin: &lantern_vector_plugins::Plugin, f: &Form
     use lantern_vector_plugins::{Error, export};
     let doc = doc.without_edit_modes();
     let doc = &*super::access::with_readable_settings_folder(&doc);
-    let file = lantern_vector_format::save_with(doc, &lantern_vector_format::SaveOptions::default()).map_err(|e| EngineError::Other(e.to_string()))?;
+    let file =
+        lantern_vector_format::save_with(doc, &lantern_vector_format::SaveOptions::default()).map_err(|e| EngineError::Other(e.to_string()))?;
     let path = p.get("path").and_then(Value::as_str);
     let listed = path.map(super::extension).and_then(|e| f.extensions.iter().copied().find(|x| *x == e));
     let extension = listed.or(f.extensions.first().copied()).unwrap_or_default();
@@ -1168,7 +1169,7 @@ fn encode_files(doc: &Document, f: &Format, p: &Value) -> Result<Encoded> {
         return encode_files(&art, f, &q);
     }
     let bytes = match f.id {
-        "lantern-vector" => super::native::encode(C, f, doc, p)?,
+        "vectorcraft" => super::native::encode(C, f, doc, p)?,
         // A native file flagged so opening it starts a new untitled document.
         "template" => {
             let mut d = doc.clone();
