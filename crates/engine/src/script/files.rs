@@ -2082,8 +2082,8 @@ fn xmp_write(host: &Host, a: &[Data]) -> Result<Data, HostError> {
     let temp_name = |n: u32| target.with_file_name(format!(".{name}.{}.{n}.tmp", std::process::id()));
     let first = temp_name(0);
     // Check the local path spelling that scripts use, then compare the canonical target.
-    let allowed = |t: &Path| disk.target(&shown(t), false).is_ok_and(|r| r == t);
-    let temp_allowed = allowed(&first);
+    let allowed = |disk: &Disk, t: &Path| disk.target(&shown(t), false).is_ok_and(|r| r == t);
+    let temp_allowed = allowed(&disk, &first);
     // A safe update writes only through a temporary file.
     if safely && !temp_allowed {
         return Ok(error(WRITE_FAILED));
@@ -2103,7 +2103,7 @@ fn xmp_write(host: &Host, a: &[Data]) -> Result<Data, HostError> {
             // it and the sidecar's permission bits are copied to it.
             #[cfg(unix)]
             std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
-            allowed(t).then(|| options.open(t).ok()).flatten()
+            allowed(&disk, t).then(|| options.open(t).ok()).flatten()
         };
         let Some((temp, mut out)) = (0..16).map(temp_name).find_map(|t| new_file(&t).map(|f| (t, f))) else {
             return Ok(error(WRITE_FAILED));
