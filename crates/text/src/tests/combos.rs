@@ -9,7 +9,7 @@ use kurbo::Shape;
 use lantern_vector_doc::{AreaFit, CharStyle, Composer, InlineArt, Justify, TextKind, TextRun, VerticalAlign};
 use lantern_vector_geom::PathData;
 
-const COPY: &str = "Typography is the lantern of arranging type to make written language legible, readable and appealing when displayed. \
+const COPY: &str = "Typography is the craft of arranging type to make written language legible, readable and appealing when displayed. \
 The arrangement of type involves selecting typefaces, point sizes, line lengths, line spacing and letter spacing.";
 
 /// Words full of `fi` (Source Serif 4 ligates it).

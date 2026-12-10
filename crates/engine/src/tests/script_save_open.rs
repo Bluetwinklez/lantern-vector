@@ -245,6 +245,16 @@ fn quoted(p: &Path) -> String {
     serde_json::to_string(&p.to_string_lossy()).unwrap()
 }
 
+/// An absolute local SVG link, with URL separators and XML attribute escapes.
+fn svg_href(p: &Path) -> String {
+    crate::cmd::findfiles::plain(p.to_path_buf())
+        .to_string_lossy()
+        .replace('\\', "/")
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('\'', "&apos;")
+}
+
 #[test]
 fn save_description_limits_the_preflight_guarantee() {
     let params = crate::cmd::find_command("document.save").unwrap().params;
@@ -477,7 +487,7 @@ fn open_does_not_inherit_an_existing_documents_link_permission() {
     std::fs::write(&linked, super::links::png(2, 2, [255, 0, 0])).unwrap();
     s.execute("file.new", &json!({"width": 20, "height": 20})).unwrap();
     s.execute("file.place", &json!({"path": linked.to_string_lossy(), "link": true})).unwrap();
-    let href = linked.to_string_lossy().replace('\\', "/").replace('&', "&amp;").replace('<', "&lt;").replace('\'', "&apos;");
+    let href = svg_href(&linked);
     let page = dir.join("page.svg");
     std::fs::write(
         &page,
@@ -1213,7 +1223,7 @@ fn open_reads_linked_files_only_where_the_script_may() {
     std::fs::write(&linked, "<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4'/></svg>").unwrap();
     s.execute("document.open", &json!({"path": linked.to_string_lossy()})).unwrap();
     assert!(s.active().unwrap().path.is_some(), "the linked file is an open document's file");
-    let href = linked.to_string_lossy().replace('\\', "/").replace('&', "&amp;").replace('<', "&lt;").replace('\'', "&apos;");
+    let href = svg_href(&linked);
     std::fs::write(
         dir.join("page.svg"),
         format!("<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='50' height='50'><image x='0' y='0' width='10' height='10' xlink:href='{href}'/></svg>"),
@@ -1252,7 +1262,7 @@ fn open_reads_files_open_documents_link_to_only_where_the_script_may() {
     std::fs::write(&pic, super::links::png(2, 2, [10, 200, 30])).unwrap();
     s.execute("file.new", &json!({})).unwrap();
     s.execute("file.place", &json!({"path": pic.to_string_lossy(), "link": true})).unwrap();
-    let href = pic.to_string_lossy().replace('\\', "/").replace('&', "&amp;").replace('<', "&lt;").replace('\'', "&apos;");
+    let href = svg_href(&pic);
     std::fs::write(
         dir.join("page.svg"),
         format!("<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='50' height='50'><image x='0' y='0' width='10' height='10' xlink:href='{href}'/></svg>"),
@@ -2293,8 +2303,9 @@ fn full_name_and_path_leave_out_a_file_outside_the_read_roots() {
     s.execute("document.save", &json!({"path": file.to_string_lossy()})).unwrap();
     let query = "var d = app.activeDocument; vc.log([d.fullName.name, d.fullName.fsName, d.path === '' ? '' : d.path.fsName]);";
     let out = logged(&mut s, &base, query);
-    let outside = base.join("outside");
-    assert_eq!(out[0], json!(["hidden.svg", file.to_string_lossy(), outside.to_string_lossy()]), "no read roots: the whole path");
+    let shown = crate::cmd::findfiles::plain(file.clone());
+    let outside = shown.parent().unwrap();
+    assert_eq!(out[0], json!(["hidden.svg", shown.to_string_lossy(), outside.to_string_lossy()]), "no read roots: the whole path");
     let roots = crate::file_access::AutomationRoots::new(&[&base.join("main"), &base.join("settings")], &[&base.join("settings")]).unwrap().unwrap();
     let hidden = "var d = app.activeDocument, r = [];\n\
                   try { r.push(d.fullName.fsName); } catch (e) { r.push(e.message); }\n\

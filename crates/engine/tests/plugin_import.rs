@@ -98,13 +98,13 @@ fn scripted_open_converts_importer_output_to_the_requested_color_space() {
     let file = dir.join("drawing.tscmyk");
     std::fs::write(&file, b"importer input").unwrap();
     let script = dir.join("main.jsx");
-    let path = serde_json::to_string(&file.to_string_lossy()).unwrap();
     for (argument, mode) in [
         ("", lantern_vector_doc::ColorMode::Rgb),
         (", DocumentColorSpace.CMYK", lantern_vector_doc::ColorMode::Cmyk),
         (", DocumentColorSpace.RGB", lantern_vector_doc::ColorMode::Rgb),
     ] {
-        std::fs::write(&script, format!("Folder.userData; var d = app.open(new File({path}){argument}); vc.log(d.documentColorSpace);")).unwrap();
+        std::fs::write(&script, format!("Folder.userData; var d = app.open(new File('drawing.tscmyk'){argument}); vc.log(d.documentColorSpace);"))
+            .unwrap();
         let count = s.documents().len();
         let out = s.execute("script.run", &json!({"path": script.to_string_lossy()})).unwrap();
         assert_eq!(s.documents().len(), count + 1);

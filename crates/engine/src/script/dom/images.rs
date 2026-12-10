@@ -382,7 +382,7 @@ fn placed_file(h: &Host, a: &[Data]) -> Answer {
     if !may_read(h, &path) {
         return Err(HostError::Error(super::super::files::ACCESS_DENIED.into()));
     }
-    Ok(file_ref(&path))
+    Ok(file_ref(&crate::cmd::findfiles::plain(path.into()).to_string_lossy()))
 }
 
 /// `file = File`: places the file, linked, for a `PlacedItems.add()` result that has none.

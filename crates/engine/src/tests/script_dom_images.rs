@@ -299,7 +299,7 @@ fn reads_of(path: &Path) -> usize {
 #[test]
 fn placing_or_relinking_from_a_script_reads_the_file_once() {
     let base = folder("read-once");
-    let (a, b) = (base.join("main/a.png"), base.join("main/b.png"));
+    let (a, b) = (base.join("main").join("a.png"), base.join("main").join("b.png"));
     std::fs::write(&a, gray_png(10, 10)).unwrap();
     std::fs::write(&b, gray_png(20, 10)).unwrap();
     let mut s = session();
@@ -339,7 +339,7 @@ fn placed_items_add_is_bounded() {
 #[test]
 fn relink_denied_path_preserves_old_link() {
     let base = folder("relink");
-    let (a, b, c) = (base.join("main/a.png"), base.join("main/b.png"), base.join("outside/c.png"));
+    let (a, b, c) = (base.join("main").join("a.png"), base.join("main").join("b.png"), base.join("outside/c.png"));
     std::fs::write(&a, gray_png(10, 10)).unwrap();
     std::fs::write(&b, gray_png(20, 10)).unwrap();
     std::fs::write(&c, gray_png(30, 10)).unwrap();

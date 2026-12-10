@@ -450,7 +450,7 @@ fn area(text: &str, st: CharStyle, frame: Rect, justify: Justify) -> TextObject 
     area_path(text, st, &frame.to_path(0.1), justify)
 }
 
-const COPY: &str = "Typography is the lantern of arranging type to make written language legible, readable and appealing when displayed. \
+const COPY: &str = "Typography is the craft of arranging type to make written language legible, readable and appealing when displayed. \
 The arrangement of type involves selecting typefaces, point sizes, line lengths, line spacing and letter spacing, and adjusting the space \
 between pairs of letters. Designers balance hyphenation against justification to produce even texture across the paragraph.";
 

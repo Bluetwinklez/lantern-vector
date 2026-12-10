@@ -433,8 +433,7 @@ fn an_installed_chosen_script_runs_the_text_read_before_startup_scripts() {
         let key = lantern_vector_plugins::permissions::sha256_hex(real.to_string_lossy().as_bytes());
         let installed = data.join(&key[..16]);
         let chosen = write(&installed, "chosen.jsx", "vc.log('chosen');");
-        let quoted = serde_json::to_string(&chosen.to_string_lossy()).unwrap();
-        write(&startup, "a.jsx", &format!("Folder.userData; if (!new File({quoted}).remove()) throw 'remove failed';"));
+        write(&startup, "a.jsx", "if (!new File(Folder.userData.fsName + '/chosen.jsx').remove()) throw 'remove failed';");
         let mut s = session(&startup);
         s.attach_script_data(data);
         s.attach_scripts_dir(installed);

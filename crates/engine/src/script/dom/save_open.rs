@@ -1169,7 +1169,7 @@ fn shown_file(st: &crate::DocState) -> std::result::Result<Option<String>, HostE
         Some(p) if crate::file_access::check_read(p).is_err() => {
             Err(HostError::Error(format!("{}: {}", super::super::files::ACCESS_DENIED, st.title())))
         }
-        _ => Ok(path),
+        _ => Ok(path.map(|p| crate::cmd::findfiles::plain(p.into()).to_string_lossy().into_owned())),
     }
 }
 

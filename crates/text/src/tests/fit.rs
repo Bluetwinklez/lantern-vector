@@ -6,7 +6,7 @@ use kurbo::Shape;
 use lantern_vector_doc::{AreaFit, CharStyle, TextKind, TextRun};
 use lantern_vector_geom::PathData;
 
-const COPY: &str = "Typography is the lantern of arranging type to make written language legible, readable and appealing when displayed. \
+const COPY: &str = "Typography is the craft of arranging type to make written language legible, readable and appealing when displayed. \
 The arrangement of type involves selecting typefaces, point sizes, line lengths, line spacing and letter spacing, and adjusting the space \
 between pairs of letters.";
 

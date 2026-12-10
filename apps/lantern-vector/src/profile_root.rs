@@ -133,7 +133,7 @@ mod tests {
         assert_eq!(spec.display_name, "Lantern Vector");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
         assert_eq!(spec.stable_package_id, "io.github.bluetwinklez.lantern-vector");
-        assert_eq!(spec.nightly_package_id, "io.github.bluetwinklez.lantern_vector.nightly");
+        assert_eq!(spec.nightly_package_id, "io.github.bluetwinklez.lantern-vector.nightly");
         assert_eq!(spec.profile_root_env, None);
         assert_eq!(spec.forbidden_env_vars, &FORBIDDEN_ENV_VARS);
         assert_eq!(spec.portable_markers, &PORTABLE_MARKERS);

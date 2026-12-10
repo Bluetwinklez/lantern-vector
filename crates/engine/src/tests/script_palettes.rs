@@ -219,7 +219,7 @@ fn a_handler_keeps_the_file_grants_of_the_script_that_showed_the_palette() {
     let _ = std::fs::remove_dir_all(&base);
     std::fs::create_dir_all(base.join("main")).unwrap();
     std::fs::create_dir_all(base.join("picked")).unwrap();
-    let base = std::fs::canonicalize(&base).unwrap();
+    let base = crate::cmd::findfiles::plain(std::fs::canonicalize(&base).unwrap());
     let data = base.join("picked/data.txt");
     std::fs::write(&data, "hello").unwrap();
     let path = serde_json::to_string(&data.to_string_lossy()).unwrap();
