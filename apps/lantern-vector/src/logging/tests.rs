@@ -34,7 +34,7 @@ fn read(path: &Path) -> String {
 #[test]
 fn the_default_filter_shows_lantern_vector_info_and_other_crates_warnings() {
     let f = Filter::parse(DEFAULT_FILTER);
-    assert_eq!(f.level_for("lantern-vector"), LevelFilter::Info);
+    assert_eq!(f.level_for("lantern_vector"), LevelFilter::Info);
     assert_eq!(f.level_for("lantern_vector::window"), LevelFilter::Info);
     assert_eq!(f.level_for("lantern_vector_engine::guard"), LevelFilter::Info);
     assert_eq!(f.level_for("lantern_vector_ui_egui::io"), LevelFilter::Info);
@@ -54,14 +54,14 @@ fn directives_follow_env_logger_and_the_most_specific_one_wins() {
     // A module name is matched at `::` boundaries, not as a bare prefix.
     assert_eq!(f.level_for("wgpu_core_extra"), LevelFilter::Info);
     // A trailing `*` is a prefix.
-    assert_eq!(Filter::parse("lantern-vector*=debug").level_for("lantern_vector_text::shape"), LevelFilter::Debug);
-    assert_eq!(Filter::parse("lantern-vector*=debug").level_for("eframe"), LevelFilter::Error);
+    assert_eq!(Filter::parse("lantern_vector*=debug").level_for("lantern_vector_text::shape"), LevelFilter::Debug);
+    assert_eq!(Filter::parse("lantern_vector*=debug").level_for("eframe"), LevelFilter::Error);
     // A bare target name sets that target to the most verbose level, as env_logger does.
     assert_eq!(Filter::parse("naga").level_for("naga::front"), LevelFilter::Trace);
     assert_eq!(Filter::parse("naga").level_for("eframe"), LevelFilter::Error);
     // Levels are case-insensitive and surrounding blanks are ignored.
-    assert_eq!(Filter::parse(" WARN , lantern-vector = Debug ").level_for("lantern-vector"), LevelFilter::Debug);
-    assert_eq!(Filter::parse(" WARN , lantern-vector = Debug ").level_for("eframe"), LevelFilter::Warn);
+    assert_eq!(Filter::parse(" WARN , lantern_vector = Debug ").level_for("lantern_vector"), LevelFilter::Debug);
+    assert_eq!(Filter::parse(" WARN , lantern_vector = Debug ").level_for("eframe"), LevelFilter::Warn);
 }
 
 #[test]
@@ -88,15 +88,15 @@ fn hostile_specs_never_panic_and_fall_back_sensibly() {
         &many,
     ] {
         let f = Filter::parse(spec);
-        for target in ["", "lantern-vector", "🦀", "a::b", "*"] {
+        for target in ["", "lantern_vector", "🦀", "a::b", "*"] {
             let _ = f.level_for(target);
         }
         let _ = f.max();
     }
-    assert_eq!(Filter::parse("warn,,lantern-vector=DEBUG").level_for("lantern-vector"), LevelFilter::Debug);
+    assert_eq!(Filter::parse("warn,,lantern-vector=DEBUG").level_for("lantern_vector"), LevelFilter::Debug);
     // An unknown level is skipped: that target keeps the default.
     assert_eq!(Filter::parse("nonsense=loud").level_for("nonsense"), LevelFilter::Error);
-    assert_eq!(Filter::parse("lantern-vector=").level_for("lantern-vector"), LevelFilter::Error);
+    assert_eq!(Filter::parse("lantern-vector=").level_for("lantern_vector"), LevelFilter::Error);
     assert_eq!(Filter::parse("=debug").max(), LevelFilter::Error);
     assert_eq!(Filter::parse("🦀=info").level_for("🦀::claw"), LevelFilter::Info);
 }
@@ -133,8 +133,8 @@ fn timestamps_are_utc_with_milliseconds() {
 #[test]
 fn a_line_carries_time_level_thread_target_and_message() {
     assert_eq!(
-        format_line("2026-10-08T07:59:17.728Z", log::Level::Info, "main", "lantern-vector", "rendering with Mesa (Vulkan, IntegratedGpu)"),
-        "2026-10-08T07:59:17.728Z INFO  [main] lantern-vector: rendering with Mesa (Vulkan, IntegratedGpu)\n"
+        format_line("2026-10-08T07:59:17.728Z", log::Level::Info, "main", "lantern_vector", "rendering with Mesa (Vulkan, IntegratedGpu)"),
+        "2026-10-08T07:59:17.728Z INFO  [main] lantern_vector: rendering with Mesa (Vulkan, IntegratedGpu)\n"
     );
     // A multi-line message keeps its lines; the record still ends in one newline.
     assert!(format_line("t", log::Level::Error, "w", "x", "a\nb\n").ends_with("x: a\nb\n"));
@@ -241,17 +241,17 @@ fn the_logger_filters_records_and_writes_them_to_the_attached_file() {
     let record = |level, target: &'static str, msg: &'static str| {
         logger.log(&log::Record::builder().level(level).target(target).args(format_args!("{msg}")).build());
     };
-    record(log::Level::Info, "lantern-vector", "before the settings directory");
+    record(log::Level::Info, "lantern_vector", "before the settings directory");
     record(log::Level::Info, "wgpu_core::device", "too chatty");
     let path = logger.attach_dir(&dir).expect("attach");
     assert_eq!(path, dir.join(LOG_FILE));
     record(log::Level::Warn, "wgpu_hal::vulkan", "a real warning");
     record(log::Level::Error, "lantern_vector_engine::guard", "recovered from a panic: boom");
-    record(log::Level::Debug, "lantern-vector", "below info");
+    record(log::Level::Debug, "lantern_vector", "below info");
     let text = read(&path);
     let lines: Vec<&str> = text.lines().collect();
     assert_eq!(lines.len(), 3, "{text}");
-    assert!(lines[0].contains(" INFO  [") && lines[0].ends_with("lantern-vector: before the settings directory"), "{text}");
+    assert!(lines[0].contains(" INFO  [") && lines[0].ends_with("lantern_vector: before the settings directory"), "{text}");
     assert!(lines[1].ends_with("wgpu_hal::vulkan: a real warning"), "{text}");
     assert!(lines[2].contains(" ERROR [") && lines[2].ends_with("lantern_vector_engine::guard: recovered from a panic: boom"), "{text}");
     assert!(logger.enabled(&log::Metadata::builder().level(log::Level::Info).target("lantern_vector_ui_egui").build()));
@@ -273,7 +273,7 @@ fn records_from_many_threads_are_whole_lines() {
             let l = std::sync::Arc::clone(&logger);
             std::thread::spawn(move || {
                 for i in 0..100 {
-                    l.log(&log::Record::builder().level(log::Level::Info).target("lantern-vector").args(format_args!("thread {t} record {i}")).build());
+                    l.log(&log::Record::builder().level(log::Level::Info).target("lantern_vector").args(format_args!("thread {t} record {i}")).build());
                 }
             })
         })
@@ -283,7 +283,7 @@ fn records_from_many_threads_are_whole_lines() {
     }
     let text = read(&path);
     assert_eq!(text.lines().count(), 800);
-    assert!(text.lines().all(|l| l.contains(" lantern-vector: thread ")), "{text}");
+    assert!(text.lines().all(|l| l.contains(" lantern_vector: thread ")), "{text}");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -314,7 +314,7 @@ fn a_poisoned_sink_still_logs() {
     .join();
     assert!(logger.sink.is_poisoned());
     let path = logger.attach_dir(&dir).expect("attach");
-    logger.log(&log::Record::builder().level(log::Level::Warn).target("lantern-vector").args(format_args!("after the poison")).build());
-    assert!(read(&path).contains("lantern-vector: after the poison"));
+    logger.log(&log::Record::builder().level(log::Level::Warn).target("lantern_vector").args(format_args!("after the poison")).build());
+    assert!(read(&path).contains("lantern_vector: after the poison"));
     let _ = std::fs::remove_dir_all(&dir);
 }

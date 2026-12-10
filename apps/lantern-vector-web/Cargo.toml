@@ -29,7 +29,7 @@ egui_extras = { workspace = true }
 # `wgpu` pulls egui-wgpu's defaults: WebGPU plus the WebGL2 fallback.
 eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit"] }
 # The page command API (Bluetwinklez/lantern-libs#413): the request plumbing behind window.vectorcraft.
-lantern-web-api = { git = "https://github.com/Bluetwinklez/lantern-libs", rev = "763070094c9d020210330ccbd10d3ebff08dfaf9", version = "0.1.0" }
+lantern-web-api = { git = "https://github.com/Bluetwinklez/lantern-libs", rev = "f2bf29184d2fba1f110f5583ed78961d62c44c04", version = "0.1.0" }
 
 wasm-bindgen = "0.2"
 serde_json = { workspace = true }

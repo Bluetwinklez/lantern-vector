@@ -268,7 +268,7 @@ pub fn show(app: &mut LanternVectorApp, ui: &mut egui::Ui) {
     let mut state = std::mem::take(&mut w.state);
     let out = {
         let mut live = Live { app: &mut *app, w: &mut w };
-        PreferencesWindow::new(Bind::bound(&mut state)).remember(SaveKey::new("lantern-vector.preferences")).show(ui, &mut live)
+        PreferencesWindow::new(Bind::bound(&mut state)).remember(SaveKey::new("lantern_vector.preferences")).show(ui, &mut live)
     };
     w.state = state;
     if let Some(request) = out.pick_color {

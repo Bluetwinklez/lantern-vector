@@ -47,7 +47,7 @@ const KEY: &str = "transformEach";
 const COPY: &str = "copy";
 
 /// Where the values OK confirmed last are kept. Not `.remember`: that drops custom rows.
-pub(crate) const EACH_KEY: SaveKey = SaveKey::new("lantern-vector.transform_each");
+pub(crate) const EACH_KEY: SaveKey = SaveKey::new("lantern_vector.transform_each");
 
 /// The open dialog: its id and the live preview of its values.
 pub(crate) struct Open {

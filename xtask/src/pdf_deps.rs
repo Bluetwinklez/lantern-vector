@@ -6,7 +6,7 @@ use std::process::Command;
 
 use serde_json::Value;
 
-const REV: &str = "763070094c9d020210330ccbd10d3ebff08dfaf9";
+const REV: &str = "f2bf29184d2fba1f110f5583ed78961d62c44c04";
 const PACKAGES: &[(&str, &str, &str)] = &[
     ("lantern-pdfkit", "0.1.0", REV),
     ("krilla", "0.8.2", REV),

@@ -1198,7 +1198,7 @@ dependencies = [
 [[package]]
 name = "lantern"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-automation",
  "lantern-behavior",
@@ -1241,7 +1241,7 @@ dependencies = [
 [[package]]
 name = "lantern-affinity"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -1262,7 +1262,7 @@ dependencies = [
 [[package]]
 name = "lantern-appkit"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "block2 0.6.2",
  "objc2 0.6.5",
@@ -1274,7 +1274,7 @@ dependencies = [
 [[package]]
 name = "lantern-atomic"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "rustix 1.1.6",
  "winapi-util",
@@ -1283,7 +1283,7 @@ dependencies = [
 [[package]]
 name = "lantern-automation"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "base64 0.23.1",
  "lantern-behavior",
@@ -1308,7 +1308,7 @@ dependencies = [
 [[package]]
 name = "lantern-behavior"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "accesskit",
  "bitflags 2.13.2",
@@ -1327,7 +1327,7 @@ dependencies = [
 [[package]]
 name = "lantern-browse"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-docpath",
@@ -1345,7 +1345,7 @@ dependencies = [
 [[package]]
 name = "lantern-cdr"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-codepage",
  "crc32fast",
@@ -1355,7 +1355,7 @@ dependencies = [
 [[package]]
 name = "lantern-cloud-ui"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "egui",
 ]
@@ -1363,7 +1363,7 @@ dependencies = [
 [[package]]
 name = "lantern-cms"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "md-5",
  "rayon",
@@ -1372,12 +1372,12 @@ dependencies = [
 [[package]]
 name = "lantern-codepage"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 
 [[package]]
 name = "lantern-color-ui"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-cms",
@@ -1397,7 +1397,7 @@ dependencies = [
 [[package]]
 name = "lantern-control"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-ai-agents",
  "lantern-atomic",
@@ -1413,7 +1413,7 @@ dependencies = [
 [[package]]
 name = "lantern-control-protocol"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "getrandom 0.3.4",
  "serde_json",
@@ -1423,7 +1423,7 @@ dependencies = [
 [[package]]
 name = "lantern-dds"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "rayon",
 ]
@@ -1431,7 +1431,7 @@ dependencies = [
 [[package]]
 name = "lantern-dialogs"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "block2 0.6.2",
  "lantern-appkit",
@@ -1457,7 +1457,7 @@ dependencies = [
 [[package]]
 name = "lantern-doc"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "blake3",
  "lantern-ecproj-format",
@@ -1473,7 +1473,7 @@ dependencies = [
 [[package]]
 name = "lantern-docpath"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "serde",
 ]
@@ -1481,7 +1481,7 @@ dependencies = [
 [[package]]
 name = "lantern-draw"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-color-ui",
@@ -1500,7 +1500,7 @@ dependencies = [
 [[package]]
 name = "lantern-dwg"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "acadrust",
  "lantern-dxf",
@@ -1510,7 +1510,7 @@ dependencies = [
 [[package]]
 name = "lantern-dxf"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-codepage",
  "encoding_rs",
@@ -1522,7 +1522,7 @@ dependencies = [
 [[package]]
 name = "lantern-ecproj-format"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "serde",
  "serde_json",
@@ -1532,12 +1532,12 @@ dependencies = [
 [[package]]
 name = "lantern-eps"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 
 [[package]]
 name = "lantern-flags"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-atomic",
  "dirs",
@@ -1547,7 +1547,7 @@ dependencies = [
 [[package]]
 name = "lantern-font-catalog"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-font-os-windows",
  "fontique",
@@ -1563,7 +1563,7 @@ dependencies = [
 [[package]]
 name = "lantern-font-manager"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-font-catalog",
@@ -1583,7 +1583,7 @@ dependencies = [
 [[package]]
 name = "lantern-font-os-windows"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "windows",
  "windows-registry",
@@ -1593,7 +1593,7 @@ dependencies = [
 [[package]]
 name = "lantern-font-store"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "cap-primitives",
  "lantern-atomic",
@@ -1616,12 +1616,12 @@ dependencies = [
 [[package]]
 name = "lantern-fonts-build"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 
 [[package]]
 name = "lantern-geom"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "kurbo 0.13.1",
  "serde",
@@ -1630,7 +1630,7 @@ dependencies = [
 [[package]]
 name = "lantern-gif"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "gif",
 ]
@@ -1638,7 +1638,7 @@ dependencies = [
 [[package]]
 name = "lantern-gzip"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "flate2",
 ]
@@ -1646,7 +1646,7 @@ dependencies = [
 [[package]]
 name = "lantern-host"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "bitflags 2.13.2",
  "lantern-i18n",
@@ -1659,7 +1659,7 @@ dependencies = [
 [[package]]
 name = "lantern-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "brotli 9.1.3",
  "brotli-decompressor 6.3.2",
@@ -1689,7 +1689,7 @@ dependencies = [
 [[package]]
 name = "lantern-image-codecs"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-dds",
  "lantern-jpeg",
@@ -1716,7 +1716,7 @@ dependencies = [
 [[package]]
 name = "lantern-imaging"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-color-ui",
@@ -1734,7 +1734,7 @@ dependencies = [
 [[package]]
 name = "lantern-jpeg"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -1742,7 +1742,7 @@ dependencies = [
 [[package]]
 name = "lantern-jxl"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "brotli-decompressor 5.0.3",
  "jixel",
@@ -1753,7 +1753,7 @@ dependencies = [
 [[package]]
 name = "lantern-keymap"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-host",
  "lantern-i18n",
@@ -1768,7 +1768,7 @@ dependencies = [
 [[package]]
 name = "lantern-layers"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-i18n",
@@ -1782,7 +1782,7 @@ dependencies = [
 [[package]]
 name = "lantern-menu"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-host",
@@ -1800,7 +1800,7 @@ dependencies = [
 [[package]]
 name = "lantern-metadata"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "brotli-decompressor 6.3.2",
  "chrono",
@@ -1812,7 +1812,7 @@ dependencies = [
 [[package]]
 name = "lantern-metafile"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "encoding_rs",
  "image",
@@ -1823,7 +1823,7 @@ dependencies = [
 [[package]]
 name = "lantern-mime"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "chrono",
  "lantern-codepage",
@@ -1833,7 +1833,7 @@ dependencies = [
 [[package]]
 name = "lantern-nightly"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "uds_windows",
  "winsafe",
@@ -1842,7 +1842,7 @@ dependencies = [
 [[package]]
 name = "lantern-pages"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-keymap",
@@ -1858,7 +1858,7 @@ dependencies = [
 [[package]]
 name = "lantern-pathops"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-geom",
  "kurbo 0.13.1",
@@ -1869,7 +1869,7 @@ dependencies = [
 [[package]]
 name = "lantern-pbr"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-texture",
  "thiserror 2.0.21",
@@ -1878,7 +1878,7 @@ dependencies = [
 [[package]]
 name = "lantern-pcraft-format"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "flate2",
  "serde",
@@ -1889,7 +1889,7 @@ dependencies = [
 [[package]]
 name = "lantern-pdfkit"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "hayro-interpret",
  "hayro-syntax",
@@ -1901,7 +1901,7 @@ dependencies = [
 [[package]]
 name = "lantern-platform"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "async-channel",
  "async-io",
@@ -1936,7 +1936,7 @@ dependencies = [
 [[package]]
 name = "lantern-plotter"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "kurbo 0.13.1",
  "thiserror 2.0.21",
@@ -1945,7 +1945,7 @@ dependencies = [
 [[package]]
 name = "lantern-print"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-host",
@@ -1969,7 +1969,7 @@ dependencies = [
 [[package]]
 name = "lantern-proof"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "log",
  "miniz_oxide 0.9.1",
@@ -1980,7 +1980,7 @@ dependencies = [
 [[package]]
 name = "lantern-ps"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-eps",
  "flate2",
@@ -1994,7 +1994,7 @@ dependencies = [
 [[package]]
 name = "lantern-psd"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "encoding_rs",
  "flate2",
@@ -2005,7 +2005,7 @@ dependencies = [
 [[package]]
 name = "lantern-quit"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "dispatch2",
  "egui",
@@ -2018,7 +2018,7 @@ dependencies = [
 [[package]]
 name = "lantern-raster3d"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "rayon",
  "thiserror 2.0.21",
@@ -2027,7 +2027,7 @@ dependencies = [
 [[package]]
 name = "lantern-review"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "base64 0.23.1",
  "lantern-behavior",
@@ -2046,7 +2046,7 @@ dependencies = [
 [[package]]
 name = "lantern-settings"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-atomic",
  "lantern-host",
@@ -2063,7 +2063,7 @@ dependencies = [
 [[package]]
 name = "lantern-stream-codecs"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "fax",
  "hayro-ccitt",
@@ -2074,7 +2074,7 @@ dependencies = [
 [[package]]
 name = "lantern-svg"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-geom",
  "lantern-image-codecs",
@@ -2095,7 +2095,7 @@ dependencies = [
 [[package]]
 name = "lantern-table"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-keymap",
@@ -2107,7 +2107,7 @@ dependencies = [
 [[package]]
 name = "lantern-text"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-font-manager",
@@ -2132,7 +2132,7 @@ dependencies = [
 [[package]]
 name = "lantern-texture"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -2140,7 +2140,7 @@ dependencies = [
 [[package]]
 name = "lantern-theme"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "bitflags 2.13.2",
  "lantern-tracked",
@@ -2155,7 +2155,7 @@ dependencies = [
 [[package]]
 name = "lantern-theme-editor"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-theme",
@@ -2166,7 +2166,7 @@ dependencies = [
 [[package]]
 name = "lantern-theme-store"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-atomic",
  "lantern-behavior",
@@ -2181,7 +2181,7 @@ dependencies = [
 [[package]]
 name = "lantern-tiff"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -2191,7 +2191,7 @@ dependencies = [
 [[package]]
 name = "lantern-time"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -2200,7 +2200,7 @@ dependencies = [
 [[package]]
 name = "lantern-timeline"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-keymap",
@@ -2215,12 +2215,12 @@ dependencies = [
 [[package]]
 name = "lantern-tracked"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 
 [[package]]
 name = "lantern-ui"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-cloud-ui",
  "lantern-ui-canvas",
@@ -2234,7 +2234,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-canvas"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-font-catalog",
@@ -2251,7 +2251,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-contract"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "accesskit",
  "lantern-behavior",
@@ -2289,7 +2289,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-macros"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -2300,7 +2300,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-panels"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-host",
@@ -2318,7 +2318,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-patterns"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-host",
@@ -2339,7 +2339,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-shell"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-host",
@@ -2361,7 +2361,7 @@ dependencies = [
 [[package]]
 name = "lantern-ui-widgets"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-behavior",
  "lantern-host",
@@ -2381,7 +2381,7 @@ dependencies = [
 [[package]]
 name = "lantern-update"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -2413,7 +2413,7 @@ dependencies = [
 [[package]]
 name = "lantern-lantern-vector-format"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "flate2",
  "serde",
@@ -2424,7 +2424,7 @@ dependencies = [
 [[package]]
 name = "lantern-wayland"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "raw-window-handle",
  "rustix 1.1.6",
@@ -2436,7 +2436,7 @@ dependencies = [
 [[package]]
 name = "lantern-web-api"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "js-sys",
  "serde_json",
@@ -2447,7 +2447,7 @@ dependencies = [
 [[package]]
 name = "lantern-win32"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "windows-sys 0.61.2",
  "winsafe",
@@ -2456,7 +2456,7 @@ dependencies = [
 [[package]]
 name = "lantern-window"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "lantern-appkit",
  "lantern-atomic",
@@ -2488,7 +2488,7 @@ dependencies = [
 [[package]]
 name = "lantern-xml"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "quick-xml 0.41.0",
  "serde",
@@ -3771,7 +3771,7 @@ checksum = "9f4d0e94ddd48749f06bbe4e5389fb9799a0c45bcaf00495042076ef05e3241a"
 [[package]]
 name = "hayro-cmap"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "brotli 8.0.4",
  "hayro-postscript",
@@ -3780,7 +3780,7 @@ dependencies = [
 [[package]]
 name = "hayro-interpret"
 version = "0.7.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "bitflags 2.13.2",
  "hayro-cmap",
@@ -3798,7 +3798,7 @@ dependencies = [
 [[package]]
 name = "hayro-jbig2"
 version = "0.3.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "fearless_simd",
  "hayro-ccitt",
@@ -3816,12 +3816,12 @@ dependencies = [
 [[package]]
 name = "hayro-postscript"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 
 [[package]]
 name = "hayro-syntax"
 version = "0.7.2"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "flate2",
  "hayro-ccitt",
@@ -4759,7 +4759,7 @@ dependencies = [
 [[package]]
 name = "krilla"
 version = "0.8.2"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "base64 0.22.1",
  "bumpalo",
@@ -4916,7 +4916,7 @@ checksum = "d4a5ff6bcca6c4867b1c4fd4ef63e4db7436ef363e0ad7531d1558856bae64f4"
 [[package]]
 name = "linesweeper"
 version = "0.5.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "arrayvec",
  "kurbo 0.13.1",
@@ -7188,7 +7188,7 @@ dependencies = [
 [[package]]
 name = "skrifa"
 version = "0.44.0"
-source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=763070094c9d020210330ccbd10d3ebff08dfaf9#763070094c9d020210330ccbd10d3ebff08dfaf9"
+source = "git+https://github.com/Bluetwinklez/lantern-libs?rev=f2bf29184d2fba1f110f5583ed78961d62c44c04#f2bf29184d2fba1f110f5583ed78961d62c44c04"
 dependencies = [
  "bytemuck",
  "read-fonts 0.41.0",

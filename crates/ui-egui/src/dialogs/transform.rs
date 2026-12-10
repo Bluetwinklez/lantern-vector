@@ -21,7 +21,7 @@ use crate::LanternVectorApp;
 use crate::canvas::rulers::general_lengths;
 
 /// Where Move keeps its Copy and Transform Objects boxes between runs.
-const MOVE_KEY: SaveKey = SaveKey::new("lantern-vector.move");
+const MOVE_KEY: SaveKey = SaveKey::new("lantern_vector.move");
 
 /// The Distance and Angle Move's last link pass saw: a change in them since, with Horizontal and
 /// Vertical unchanged, means the polar pair was edited. Hidden fields (`__` keys never leave the dialog).

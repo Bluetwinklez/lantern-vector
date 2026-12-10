@@ -26,7 +26,7 @@ const CMD: &str = "object.expand";
 const OPENING_DRAWING: &str = "__openingDrawing";
 
 /// Where the choices OK expanded with are kept for the rest of the app's run.
-const REMEMBER: SaveKey = SaveKey::new("lantern-vector.dialog.expand");
+const REMEMBER: SaveKey = SaveKey::new("lantern_vector.dialog.expand");
 
 /// The options and their checkbox labels.
 const OPTIONS: [(&str, &str); 3] = [("object", "Object"), ("fill", "Fill"), ("stroke", "Stroke")];

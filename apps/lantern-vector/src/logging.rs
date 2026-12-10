@@ -11,7 +11,7 @@
 //! Levels: `info` for Lantern Vector's own crates, `warn` for everything else (wgpu and naga are
 //! chatty). `RUST_LOG` replaces that with env_logger-style directives: `debug`,
 //! `warn,lantern_vector_render=trace`, `wgpu_core=info`. A directive ending in `*` matches every
-//! target that starts with it (`lantern-vector*=debug`).
+//! target that starts with it (`lantern_vector*=debug`).
 //!
 //! Records logged before the settings directory is known are kept (up to [`MAX_PENDING`]) and
 //! written once the file is attached. Writing never panics: a file that can't be created or
@@ -37,7 +37,7 @@ pub const MAX_FILE_BYTES: u64 = 16 * 1024 * 1024;
 /// Records kept in memory until the log file is attached.
 pub const MAX_PENDING: usize = 512;
 /// The built-in filter when `RUST_LOG` is unset or empty.
-pub const DEFAULT_FILTER: &str = "warn,lantern-vector*=info";
+pub const DEFAULT_FILTER: &str = "warn,lantern_vector*=info";
 
 /// Per-target level filter parsed from env_logger-style directives.
 #[derive(Clone, Debug, PartialEq, Eq)]

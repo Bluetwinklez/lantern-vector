@@ -20,7 +20,7 @@ use crate::LanternVectorApp;
 pub const COMMAND: &str = "type.smartPunctuation";
 
 // PLAN: a SaveKey is `crate_prefix.name`, so the key carries the `lantern-vector` prefix.
-const REMEMBER: SaveKey = SaveKey::new("lantern-vector.smartPunctuation");
+const REMEMBER: SaveKey = SaveKey::new("lantern_vector.smartPunctuation");
 
 /// The replacement options in the dialog's order: (field, the key of their count in the
 /// command's reply, label).

@@ -17,10 +17,10 @@ pub const SETTINGS_APP_ID: &str = "lantern-vector";
 
 /// The package, macOS bundle and Linux archive identity of a nightly-v1 build; the window and the
 /// Windows AUMID end in `.nightly-v1` instead (see [`NIGHTLY_APP_ID`]), so the two stay apart.
-pub const NIGHTLY_PACKAGE_ID: &str = "io.github.bluetwinklez.lantern-vector.nightly";
+pub const NIGHTLY_PACKAGE_ID: &str = "io.github.bluetwinklez.lantern_vector.nightly";
 
 /// The window, Dock and Wayland id of a nightly-v1 build.
-pub const NIGHTLY_APP_ID: &str = "io.github.bluetwinklez.lantern-vector.nightly-v1";
+pub const NIGHTLY_APP_ID: &str = "io.github.bluetwinklez.lantern_vector.nightly-v1";
 
 /// Stable's name; `nightly`'s differs so the two are told apart in the Dock, the taskbar and menus.
 pub const APP_NAME: &str = "Lantern Vector";
