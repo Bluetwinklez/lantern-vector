@@ -1012,11 +1012,11 @@ mod tests {
     /// it; the word elsewhere in the head does not count.
     #[test]
     fn sniff_reads_the_format_member() {
-        // `lantern-vector` with its second `c` written as a JSON escape.
+        // `vectorcraft` with its second `c` written as a JSON escape.
         let escaped = [br#"{"format":"vector\"#.as_slice(), br#"u0063raft","version":4,"document":{}}"#].concat();
         assert!(sniff(&escaped));
-        assert!(!sniff(br#"{"format":"other","generator":"lantern-vector"}"#));
-        assert!(!sniff(br#"{"names":["lantern-vector"],"format":"svg"}"#));
+        assert!(!sniff(br#"{"format":"other","generator":"vectorcraft"}"#));
+        assert!(!sniff(br#"{"names":["vectorcraft"],"format":"svg"}"#));
     }
 
     /// Every layout Lantern Vector has written puts `format` first: the version 1 and 2 files from
