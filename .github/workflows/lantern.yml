@@ -39,6 +39,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with: { cache-on-failure: true }
       - name: Test
+        env:
+          # The runner runs out of memory linking the test builds with full debug info.
+          CARGO_PROFILE_TEST_DEBUG: 0
+          CARGO_PROFILE_DEV_DEBUG: 0
+          CARGO_BUILD_JOBS: 2
         run: cargo test --workspace --exclude xtask --exclude lantern-vector-web --no-fail-fast
 
   package:
