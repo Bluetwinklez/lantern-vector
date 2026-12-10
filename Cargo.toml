@@ -41,7 +41,7 @@ lantern-dxf = { git = "https://github.com/Bluetwinklez/lantern-libs", rev = "763
 lantern-dwg = { git = "https://github.com/Bluetwinklez/lantern-libs", rev = "763070094c9d020210330ccbd10d3ebff08dfaf9" }
 # The DWG reader and writer lantern-dwg uses, at the rev lantern-libs pins (its Cargo.toml). Tests only: it writes the
 # R12, R13 and R14 DWG files that lantern-dwg's writer, 2000 and later, does not.
-acadrust = { git = "https://github.com/Bluetwinklez/acadrust.git", rev = "2eedc564bcb4eff899259bc8c59d020f7388600e" }
+acadrust = { git = "https://github.com/Bluetwinklez/lantern-acadrust.git", rev = "2eedc564bcb4eff899259bc8c59d020f7388600e" }
 # WMF, EMF and EMF+ reader (lantern-libs#778).
 lantern-metafile = { git = "https://github.com/Bluetwinklez/lantern-libs", rev = "763070094c9d020210330ccbd10d3ebff08dfaf9" }
 lantern-xml = { git = "https://github.com/Bluetwinklez/lantern-libs", rev = "763070094c9d020210330ccbd10d3ebff08dfaf9" }
