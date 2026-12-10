@@ -1,0 +1,42 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[features]
+default = ["bundled-fonts"]
+# The fonts lantern-vector-text bundles for documents, through the engine's `bundled-fonts`, as
+# lantern-vector-ui-egui's. Off, for an embedder that supplies every document font at run time.
+bundled-fonts = ["lantern-vector-engine/bundled-fonts"]
+
+[dependencies]
+lantern-vector-engine = { workspace = true }
+lantern-vector-render = { workspace = true }
+lantern-vector-svg = { workspace = true }
+lantern-vector-format = { workspace = true }
+lantern-vector-tools = { workspace = true }
+lantern-vector-geom = { workspace = true }
+lantern-vector-doc = { workspace = true }
+# `automation-agents` and `control-agents`: plain `mcp` finds the open window through the Lantern
+# Launcher's switch and the connection file, with the shared live client and the agent folders.
+lantern = { workspace = true, features = ["automation", "automation-agents", "control-agents"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+image = { workspace = true }
+lantern-image-codecs = { workspace = true }
+
+[dev-dependencies]
+lantern-vector-testkit = { workspace = true }
+proptest = { workspace = true }
+socket2 = { workspace = true }
+
+# The files of other crates that this crate's tests compile, for CI's test selection.
+[package.metadata.lantern]
+reads = ["crates/apischema/src/conformance.rs"]

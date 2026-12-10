@@ -1,0 +1,41 @@
+{
+  "id": "lantern-vector",
+  "name": "Lantern Vector",
+  "upgradeCode": "D177AE81-C355-5790-AA1A-2523207CFFC7",
+  "sources": [
+    "lantern-vector.wxs"
+  ],
+  "icon": "assets/app-icon/lantern-vector.ico",
+  "localization": [
+    "lantern-vector.en-us.wxl"
+  ],
+  "extensions": [
+    "UI",
+    "Util"
+  ],
+  "payloads": [
+    "lantern-vector-cli.exe",
+    "lantern-vector.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\lantern-vector.exe",
+      "",
+      "[#LanternVectorExe]"
+    ],
+    [
+      "-1",
+      "Software\\Lantern Vector",
+      "InstallDir",
+      "[INSTALLFOLDER]"
+    ],
+    [
+      "-1",
+      "Software\\Lantern Vector",
+      "DesktopShortcut",
+      "#1"
+    ]
+  ],
+  "mode": "dualScope"
+}

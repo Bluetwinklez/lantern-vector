@@ -1,0 +1,16 @@
+*~
+plan/
+/target
+/dist
+/corpus
+/log
+.DS_Store
+# A lantern-fonts checkout for LANTERN_FONTS_DIR (CI and release workflows check it out here)
+/lantern-fonts
+# The Python packaging helpers' bytecode: `nightly-archive.py` imports `nightly_paths`, and the
+# producer's clean-tree check runs after a local packaging run would have written it.
+__pycache__/
+# The shared nightly workflow's scratch checkouts and inputs: the producer requires a clean tree.
+/.nightly-tools
+/.nightly-input
+/lantern-i18n

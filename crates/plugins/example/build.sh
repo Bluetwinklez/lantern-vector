@@ -1,0 +1,12 @@
+#!/bin/sh
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+# Builds the Desaturate example plug-in and refreshes the test fixture built from it.
+# Needs the wasm32-unknown-unknown target: `rustup target add wasm32-unknown-unknown`.
+set -eu
+cd "$(dirname "$0")"
+# An empty RUSTFLAGS replaces the `+simd128` flag that the repository's .cargo/config.toml sets for
+# the web build: the plug-in host does not accept SIMD instructions.
+RUSTFLAGS= cargo build --release --target wasm32-unknown-unknown
+out=target/wasm32-unknown-unknown/release/lantern_vector_plugin_desaturate.wasm
+cp "$out" ../tests/fixtures/desaturate.wasm
+echo "built $out ($(wc -c < "$out") bytes) -> crates/plugins/tests/fixtures/desaturate.wasm"

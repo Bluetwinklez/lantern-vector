@@ -1,0 +1,59 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-eps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector Encapsulated PostScript: a hand-written EPS writer (PostScript Level 2 and 3) with TIFF previews"
+
+[lints]
+workspace = true
+
+[features]
+# `lantern_vector_eps::blend_work` and `lantern_vector_eps::included_eps_reads` for other crates' tests
+# (dev-dependencies only).
+work-count = []
+
+[dependencies]
+lantern-eps = { workspace = true }
+lantern-ps = { workspace = true }
+lantern-vector-geom = { workspace = true }
+lantern-vector-color = { workspace = true }
+lantern-vector-doc = { workspace = true }
+lantern-vector-effects = { workspace = true }
+# The editing data for other apps writes clipped art cut to its clipping path.
+lantern-vector-pathops = { workspace = true }
+lantern-vector-brush = { workspace = true }
+lantern-vector-text = { workspace = true }
+# The glyph outlines of Type 42 fonts a composite font shows.
+skrifa = { workspace = true }
+# Windows metafile previews, opened when a file's PostScript can't be read.
+lantern-vector-metafile = { workspace = true }
+# Non-native art in Illustrator editing data (a placed PDF's content, kept as a PDF).
+lantern-vector-pdf = { workspace = true }
+# The predefined CMaps that strings of legacy type in CJK fonts are decoded by.
+lantern-pdfkit = { workspace = true }
+# The TIFF writer (previews) and PackBits, shared with raster export.
+lantern-vector-render = { workspace = true }
+kurbo = { workspace = true }
+image = { workspace = true }
+lantern-image-codecs = { workspace = true }
+flate2 = { workspace = true }
+ruzstd = { workspace = true }
+# Images read through `CCITTFaxDecode`.
+lantern-stream-codecs = { workspace = true }
+# Live effects' params, as the art styles that name them give them.
+serde_json = { workspace = true }
+# Substring search for PostScript `search`.
+memchr = { workspace = true }
+# Names in legacy .ai files that aren't UTF-8, read in the encoding the user picks.
+encoding_rs = { workspace = true }
+
+[dev-dependencies]
+lantern-vector-testkit = { workspace = true }
+lantern-vector-text = { workspace = true, features = ["test-fonts"] }
+# Tests: a Group 4 encoder and the T.4 run codes, to write CCITT test images.
+fax = "0.2"
+# The counters lantern-vector-engine's tests turn on, also when this crate is tested without
+# lantern-vector-engine (`cargo xtask ci shard`).
+lantern-vector-eps = { path = ".", features = ["work-count"] }

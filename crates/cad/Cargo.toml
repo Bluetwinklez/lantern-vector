@@ -1,0 +1,37 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-cad"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector CAD interchange: DXF export through lantern-dxf, DXF and DWG import, and an HP-GL/2 plot file reader and writer"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-docpath = { workspace = true }
+lantern-dxf = { workspace = true }
+lantern-dwg = { workspace = true }
+lantern-plotter = { workspace = true }
+lantern-vector-geom = { workspace = true }
+lantern-vector-color = { workspace = true }
+lantern-vector-doc = { workspace = true }
+lantern-vector-effects = { workspace = true }
+lantern-vector-brush = { workspace = true }
+lantern-vector-pathops = { workspace = true }
+lantern-vector-text = { workspace = true }
+kurbo = { workspace = true }
+image = { workspace = true }
+lantern-image-codecs = { workspace = true }
+web-time = "1"
+
+[dev-dependencies]
+serde_json = { workspace = true }
+# The tests lay type out in the bundled fonts (the workspace leaves turning them on to the engine)
+# and in fonts built in code (`lantern_vector_text::test_fonts`).
+lantern-vector-text = { workspace = true, features = ["bundled-fonts", "test-fonts"] }
+
+# Writes the R12, R13 and R14 DWG files the import tests read. Left out where lantern-dwg leaves it out.
+[target.'cfg(not(any(target_arch = "wasm32", all(target_os = "freebsd", target_arch = "aarch64"))))'.dev-dependencies]
+acadrust = { workspace = true }

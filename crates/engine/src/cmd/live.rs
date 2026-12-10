@@ -1,0 +1,39 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+//! Live Blends (Object → Blend), Envelope Distort (Object → Envelope Distort) and Gradient Mesh
+//! (Object → Create Gradient Mesh, Mesh tool edits).
+//!
+//! The objects are live document nodes (`NodeKind::Blend`, `NodeKind::Envelope`,
+//! `NodeKind::Mesh`); evaluation lives in `lantern_vector_doc::live` and the renderer. **Expand**
+//! replaces a live object by its evaluated geometry (`lantern_vector_render::expand_live`).
+
+use std::sync::Arc;
+
+use serde_json::{Value, json};
+use lantern_vector_color::{Color, Paint};
+use lantern_vector_doc::live::{
+    self, BlendDefaults, BlendEase, BlendEaseType, BlendOrientation, BlendSpacing, BlendSpec, EnvelopeKind, EnvelopeMap, EnvelopeOptions,
+    GradientMesh, MeshAppearance, PreserveShape, Spine,
+};
+use lantern_vector_doc::{Appearance, Document, Node, NodeId, NodeKind, Selection};
+use lantern_vector_geom::{Affine, Anchor, PathData, Point, Vec2};
+
+use super::edit::selected_roots;
+use super::expand::gradient_sampler;
+use super::pathops::Beside;
+use super::{
+    CommandSpec, EngineError, Result, Session, always, bad, check_numbers, cmd, color_param, f64_or, f64_req, finite_numbers, has_doc, has_multi,
+    has_selection, named_ids, number_or, object_param, ok, str_param, switch_or, text_param,
+};
+
+mod blend;
+mod commands;
+mod common;
+mod envelope;
+mod mesh;
+#[cfg(test)]
+mod selected_tests;
+
+pub(crate) use blend::expand_blends;
+pub use commands::specs;
+pub(super) use common::fix_ids;
+pub(super) use envelope::expand_envelopes_under;

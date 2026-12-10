@@ -1,0 +1,19 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-geom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector geom"
+
+[lints]
+workspace = true
+
+[dependencies]
+kurbo = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+lantern-vector-testkit = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }

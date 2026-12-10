@@ -1,0 +1,18 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-brush"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector brushes: calligraphic, scatter, art, pattern and bristle brush definitions and stroke geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { workspace = true }
+lantern-vector-color = { workspace = true }
+lantern-vector-doc = { workspace = true }
+kurbo = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

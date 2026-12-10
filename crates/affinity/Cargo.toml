@@ -1,0 +1,30 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-affinity"
+description = "lantern-affinity under its old name, for the corpus tests and fuzz targets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Synthetic-container builders for tests and fuzz seeds; not an Affinity exporter.
+synth = ["lantern-affinity/synth"]
+
+[dependencies]
+lantern-affinity = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+# The tests build containers and decode previews.
+lantern-image-codecs = { workspace = true }
+# tests/it's `import_limits`, `outline_limits` and `text` modules need `synth`, also when this crate
+# is tested without lantern-vector-engine (`cargo xtask ci shard`).
+lantern-vector-affinity = { path = ".", features = ["synth"] }
+
+# The files of other crates that this crate's tests compile or read, for CI's test selection.
+[package.metadata.lantern]
+reads = ["xtask/affinity-corpus.sha256", "xtask/src/sha256.rs"]

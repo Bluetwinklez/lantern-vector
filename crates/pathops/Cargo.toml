@@ -1,0 +1,20 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-pathops"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector path operations: booleans (Pathfinder), shape builder regions, offset, outline stroke, simplify"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { workspace = true }
+kurbo = { workspace = true }
+thiserror = { workspace = true }
+linesweeper = { workspace = true }
+
+[dev-dependencies]
+lantern-vector-testkit = { workspace = true }
+proptest = { workspace = true }

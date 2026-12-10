@@ -1,0 +1,15 @@
+Lantern Vector portable mode
+
+While this file sits next to lantern-vector.exe, Lantern Vector keeps its preferences, swatch and
+graphic style libraries, added fonts, crash-recovery files and logs in the LanternVectorData folder
+beside it, and writes nothing to %APPDATA%. Copy the whole folder to move Lantern Vector with its
+settings. The first time LanternVectorData is created, any settings already in
+%APPDATA%\Lantern Vector are copied into it; the originals are left where they were.
+
+Keep this folder somewhere only you can write to: whoever can write here decides your settings,
+including the plug-ins and fonts folders Lantern Vector loads from, and the Data Recovery copies of
+your unsaved documents are kept here too.
+
+Delete this file to use the normal per-user settings folder (%APPDATA%\Lantern Vector) instead.
+If LanternVectorData can't be written (for example on a read-only drive), Lantern Vector logs a
+warning and uses %APPDATA%\Lantern Vector instead.

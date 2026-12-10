@@ -1,0 +1,18 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-three-d"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Portable 3D effect geometry (revolve, extrude and bevel, inflate, rotate) and projected vector shading"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { workspace = true }
+lantern-vector-pathops = { workspace = true }
+lantern-pbr = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
