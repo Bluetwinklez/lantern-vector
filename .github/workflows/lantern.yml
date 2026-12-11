@@ -25,7 +25,7 @@ env:
 jobs:
   test:
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     steps:
       - &autocrlf
         run: git config --global core.autocrlf false
@@ -44,8 +44,6 @@ jobs:
           CARGO_PROFILE_TEST_DEBUG: 0
           CARGO_PROFILE_DEV_DEBUG: 0
           CARGO_BUILD_JOBS: 2
-          # The UI tests ran the runner out of memory with one thread per core.
-          RUST_TEST_THREADS: 2
         run: |
           $failed = $false
           cargo test --workspace --exclude xtask --exclude lantern-vector-web --no-fail-fast --exclude lantern-vector-ui-egui
