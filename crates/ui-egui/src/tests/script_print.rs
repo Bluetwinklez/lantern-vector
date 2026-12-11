@@ -88,8 +88,19 @@ fn asking(app: &LanternVectorApp) -> bool {
     is_open::<ScriptPrint>(app)
 }
 
-/// One pass of the dialog host at `time` with `events`, then the frame's pump → the texts drawn,
-/// with where.
+/// One pass of the dialog host at `time` with `events`, then the frame's pump.
+fn dialog_frame(app: &mut LanternVectorApp, time: f64, events: Vec<egui::Event>) -> egui::FullOutput {
+    let ctx = app.ui_ctx.clone().unwrap();
+    let dialogs = app.dialogs().unwrap();
+    let screen_rect = Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0)));
+    let raw = egui::RawInput { screen_rect, time: Some(time), events, ..Default::default() };
+    let mut out = ctx.run_ui(raw, |ui| dialogs.with(|host| host.run(ui)));
+    out.textures_delta.clear();
+    pump(app);
+    out
+}
+
+/// The texts drawn by the dialog host, with their bounds.
 fn frame(app: &mut LanternVectorApp, time: f64, events: Vec<egui::Event>) -> Vec<(String, Rect)> {
     fn texts(s: &egui::Shape, out: &mut Vec<(String, Rect)>) {
         match s {
@@ -98,15 +109,8 @@ fn frame(app: &mut LanternVectorApp, time: f64, events: Vec<egui::Event>) -> Vec
             _ => {}
         }
     }
-    let ctx = app.ui_ctx.clone().unwrap();
-    let dialogs = app.dialogs().unwrap();
-    let screen_rect = Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0)));
-    let raw = egui::RawInput { screen_rect, time: Some(time), events, ..Default::default() };
-    let mut out = ctx.run_ui(raw, |ui| dialogs.with(|host| host.run(ui)));
-    out.textures_delta.clear();
-    pump(app);
     let mut v = vec![];
-    out.shapes.iter().for_each(|c| texts(&c.shape, &mut v));
+    dialog_frame(app, time, events).shapes.iter().for_each(|c| texts(&c.shape, &mut v));
     v
 }
 
@@ -130,6 +134,22 @@ fn key(app: &mut LanternVectorApp, time: f64, key: egui::Key) {
     let event = |pressed| egui::Event::Key { key, physical_key: None, pressed, repeat: false, modifiers: Default::default() };
     frame(app, time, vec![event(true)]);
     frame(app, time + 0.01, vec![event(false)]);
+}
+
+/// Tabs to Print, which follows Cancel in the Windows footer. Returns the time of the focus check.
+fn tab_to_print(app: &mut LanternVectorApp, time: f64) -> f64 {
+    for step in 0..2 {
+        let at = time + 0.03 * f64::from(step);
+        key(app, at, egui::Key::Tab);
+        let out = dialog_frame(app, at + 0.02, vec![]);
+        let access = out.platform_output.accesskit_update.expect("an accessibility tree");
+        if access.nodes.iter().any(|(id, node)| {
+            *id == access.focus && node.role() == egui::accesskit::Role::Button && node.label() == Some("Print")
+        }) {
+            return at + 0.02;
+        }
+    }
+    panic!("Tab did not focus the Print button");
 }
 
 /// Draws the open question from `time` until it settles, then clicks its `label` button once
@@ -208,18 +228,17 @@ fn enter_or_an_early_click_does_not_print() {
         key(&mut app, time, egui::Key::Enter);
         assert!(asking(&app), "Enter at {time}");
     }
-    // Tab gives a button the keyboard focus: Enter on it does not print either.
-    key(&mut app, later + 0.15, egui::Key::Tab);
-    key(&mut app, later + 0.17, egui::Key::Enter);
+    let focused = tab_to_print(&mut app, later + 0.15);
+    key(&mut app, focused + 0.01, egui::Key::Enter);
     assert!(asking(&app), "Enter on the focused button");
     // Nor does an Enter pressed and let go within one frame.
     let enter = |pressed| egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed, repeat: false, modifiers: Default::default() };
-    frame(&mut app, later + 0.185, vec![enter(true), enter(false)]);
+    frame(&mut app, focused + 0.03, vec![enter(true), enter(false)]);
     assert!(asking(&app), "Enter pressed and let go in one frame");
     assert!(sent.borrow().is_empty(), "nothing is sent");
     // The question has settled where it stays; Print is clicked there.
-    let pos = button(&frame(&mut app, later + 0.19, vec![]), "Print");
-    click(&mut app, later + 0.2, pos);
+    let pos = button(&frame(&mut app, focused + 0.04, vec![]), "Print");
+    click(&mut app, focused + 0.05, pos);
     assert!(!asking(&app));
     assert_eq!(sent.borrow().len(), 1);
 }
@@ -675,8 +694,8 @@ fn space_on_the_focused_print_button_prints() {
     frame(&mut app, 10.0, vec![]);
     let later = 10.0 + PRINT_ENABLE_DELAY_SECS + 0.1;
     frame(&mut app, later, vec![]);
-    key(&mut app, later + 0.1, egui::Key::Tab);
-    key(&mut app, later + 0.2, egui::Key::Space);
+    let focused = tab_to_print(&mut app, later + 0.1);
+    key(&mut app, focused + 0.01, egui::Key::Space);
     assert!(!asking(&app));
     assert_eq!(sent.borrow().len(), 1);
 }
