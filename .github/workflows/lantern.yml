@@ -46,7 +46,24 @@ jobs:
           CARGO_BUILD_JOBS: 2
           # The UI tests ran the runner out of memory with one thread per core.
           RUST_TEST_THREADS: 2
-        run: cargo test --workspace --exclude xtask --exclude lantern-vector-web --no-fail-fast
+        run: |
+          $failed = $false
+          cargo test --workspace --exclude xtask --exclude lantern-vector-web --no-fail-fast --exclude lantern-vector-ui-egui
+          if ($LASTEXITCODE) { $failed = $true }
+          # The interface tests exhaust the runner's memory in one process: run them in batches, all of them.
+          $listed = cargo test -p lantern-vector-ui-egui --lib -- --list
+          if ($LASTEXITCODE) { exit 1 }
+          $names = @($listed | Where-Object { $_ -match ': test$' } | ForEach-Object { $_ -replace ': test$', '' })
+          if ($names.Count -eq 0) { Write-Error 'no interface tests listed'; exit 1 }
+          "interface tests: $($names.Count)"
+          for ($k = 0; $k -lt $names.Count; $k += 200) {
+            $batch = $names[$k..([Math]::Min($k + 199, $names.Count - 1))]
+            cargo test -p lantern-vector-ui-egui --lib -- --exact @batch
+            if ($LASTEXITCODE) { $failed = $true }
+          }
+          cargo test -p lantern-vector-ui-egui --test '*'
+          if ($LASTEXITCODE) { $failed = $true }
+          if ($failed) { exit 1 }
 
   package:
     runs-on: windows-latest
